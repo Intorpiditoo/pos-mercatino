@@ -112,12 +112,13 @@ h2 {
 
 .app {
   display: grid;
-  grid-template-columns: var(--nav-w) 1fr;
-  grid-template-rows: var(--top-h) 1fr;
+  grid-template-columns: var(--nav-w) minmax(0, 1fr);
+  grid-template-rows: var(--top-h) minmax(0, 1fr);
   grid-template-areas:
     'top top'
     'nav main';
   height: 100dvh;
+  overflow: hidden;
 }
 
 .topbar {
@@ -1100,6 +1101,10 @@ h2 {
   width: 100%;
 }
 
+.demo-box .button-row {
+  justify-content: center;
+}
+
 .demo-box__label {
   font-size: 0.8rem;
   font-weight: 700;
@@ -1608,6 +1613,7 @@ h2 {
 }
 
 .radio-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -1747,8 +1753,8 @@ h2 {
   }
 
   .app {
-    grid-template-columns: 1fr;
-    grid-template-rows: var(--top-h) 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--top-h) minmax(0, 1fr) auto;
     grid-template-areas:
       'top'
       'main'
