@@ -24,6 +24,7 @@
   background: var(--bg);
   font-size: 16px;
   line-height: 1.4;
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   color-scheme: light;
 }
@@ -169,7 +170,8 @@ h2 {
   gap: 4px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 16%);
+  background: rgb(0 0 0 / 20%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%);
   font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
@@ -178,11 +180,13 @@ h2 {
 .pill--demo {
   background: #ffd76a;
   color: #3d2a00;
+  box-shadow: none;
 }
 
 .pill--warning {
   background: #fff1e6;
   color: var(--warning);
+  box-shadow: none;
 }
 
 .nav {
@@ -715,6 +719,14 @@ h2 {
   flex: none;
 }
 
+.tile__avatar.is-emoji,
+.avatar.is-emoji {
+  background: color-mix(in srgb, var(--tile, var(--brand)) 16%, white);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
 .tile__name {
   font-weight: 650;
   line-height: 1.2;
@@ -1158,6 +1170,27 @@ h2 {
 
 .result .button-row {
   justify-content: center;
+}
+
+.result .button-row > .button {
+  flex: 1 1 200px;
+  white-space: nowrap;
+}
+
+.cash-quick {
+  display: grid;
+  grid-template-columns: repeat(var(--notes, 1), minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cash-quick > :first-child {
+  grid-column: 1 / -1;
+}
+
+.change-callout.is-zero {
+  justify-content: center;
+  background: var(--surface-2);
+  color: var(--muted);
 }
 
 .change-callout {
@@ -1895,7 +1928,33 @@ h2 {
   }
 
   .page {
-    padding: 14px 14px 32px;
+    padding: 16px 16px 32px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 10px 12px;
+  }
+
+  .stat strong {
+    font-size: 1.15rem;
+  }
+
+  .stat--strong {
+    grid-column: 1 / -1;
+  }
+
+  .day__header h2 {
+    flex: 1;
+  }
+
+  .day__header .muted {
+    order: 3;
+    flex-basis: 100%;
   }
 
   .filters .field {
@@ -1929,5 +1988,18 @@ h2 {
 
   .list-row .switch {
     display: none;
+  }
+}
+
+/* ───────── Movimento ridotto ───────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

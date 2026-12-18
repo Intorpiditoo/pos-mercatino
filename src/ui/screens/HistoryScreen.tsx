@@ -121,7 +121,7 @@ export function HistoryScreen({ appSettings }: { appSettings: AppSettings }) {
               <header className="day__header">
                 <h2>{dayLabel(g.day)}</h2>
                 <span className="muted">
-                  {g.summary.completedCount} vendite · contanti {formatEuro(g.summary.cashCents)} · carta {formatEuro(g.summary.cardCents)}
+                  {g.summary.completedCount === 1 ? '1 vendita' : `${g.summary.completedCount} vendite`} · contanti {formatEuro(g.summary.cashCents)} · carta {formatEuro(g.summary.cardCents)}
                 </span>
                 <strong>{formatEuro(g.summary.totalCents)}</strong>
               </header>
