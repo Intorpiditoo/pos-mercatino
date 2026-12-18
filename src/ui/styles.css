@@ -1280,7 +1280,9 @@ h2 {
   flex-direction: column;
   gap: 16px;
   padding: 20px 24px 40px;
-  max-width: 1280px;
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
 }
 
 .page__header {
@@ -1303,6 +1305,29 @@ h2 {
 
 .list > li + li {
   border-top: 1px solid var(--surface-2);
+}
+
+/* Su schermi larghi il catalogo va su più colonne invece di allungare le righe. */
+@media (min-width: 1180px) {
+  .list--cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+    gap: 12px;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .list--cards > li {
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .list--cards > li + li {
+    border-top: none;
+  }
 }
 
 .list-row {
@@ -1469,6 +1494,25 @@ h2 {
   overflow: auto;
 }
 
+.history__detail--empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 28px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.history__detail--empty h2 {
+  color: var(--text);
+}
+
+.history__detail--empty p {
+  margin: 0;
+  max-width: 280px;
+}
+
 .history__detail-header {
   display: flex;
   justify-content: space-between;
@@ -1498,10 +1542,6 @@ h2 {
 }
 
 /* Impostazioni */
-
-.page--settings {
-  max-width: 1320px;
-}
 
 .anchor-nav {
   display: flex;
@@ -1732,7 +1772,7 @@ h2 {
 
 /* ───────── Schermi stretti ───────── */
 
-@media (max-width: 1100px) {
+@media (width < 1100px) {
   .history:has(.history__detail) {
     grid-template-columns: 1fr;
   }
