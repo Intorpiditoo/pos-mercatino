@@ -94,6 +94,8 @@ export function CheckoutDialog({ cart, appSettings, onPaid, onClose }: Props) {
   }
 
   const change = computeChange(total, given);
+  // Il primo importo rapido è sempre il totale esatto, gli altri sono banconote.
+  const quick = quickCashAmounts(total);
 
   if (step.kind === 'result') {
     const { data, ok, reason } = step;
@@ -108,12 +110,17 @@ export function CheckoutDialog({ cart, appSettings, onPaid, onClose }: Props) {
             <p className="muted">
               Vendita n. {data.sale.number} · {data.sale.paymentMethod === 'CASH' ? 'Contanti' : 'Carta'}
             </p>
-            {ok && data.sale.changeCents !== null && (
-              <div className="change-callout">
-                <span>Resto da dare</span>
-                <strong>{formatEuro(data.sale.changeCents)}</strong>
-              </div>
-            )}
+            {ok && data.sale.changeCents !== null &&
+              (data.sale.changeCents > 0 ? (
+                <div className="change-callout">
+                  <span>Resto da dare</span>
+                  <strong>{formatEuro(data.sale.changeCents)}</strong>
+                </div>
+              ) : (
+                <div className="change-callout is-zero">
+                  <span>Importo esatto: nessun resto da dare</span>
+                </div>
+              ))}
             {ok ? (
               <>
                 <ReceiptActionsBar data={data} appSettings={appSettings} />
@@ -205,8 +212,8 @@ export function CheckoutDialog({ cart, appSettings, onPaid, onClose }: Props) {
               <strong>{formatEuro(change ?? total - given)}</strong>
             </div>
           </div>
-          <div className="chip-row">
-            {quickCashAmounts(total).map((amount) => (
+          <div className="cash-quick" style={{ ['--notes' as string]: Math.max(1, quick.length - 1) }}>
+            {quick.map((amount) => (
               <button key={amount} type="button" className={`chip chip--big${given === amount ? ' is-active' : ''}`} onClick={() => setGiven(amount)}>
                 {amount === total ? 'Importo esatto' : formatEuro(amount)}
               </button>
