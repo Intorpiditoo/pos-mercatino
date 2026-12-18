@@ -1868,14 +1868,53 @@ h2 {
     padding: 14px;
   }
 
+  /* Su telefono le tessere diventano compatte: icona a fianco del nome, così se ne vedono il doppio. */
   .grid {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
   }
 
   .tile {
-    min-height: 118px;
-    padding: 12px;
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    column-gap: 10px;
+    row-gap: 2px;
+    align-items: center;
+    min-height: 74px;
+    padding: 10px;
+  }
+
+  .tile__avatar {
+    grid-row: 1 / 3;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+
+  .tile__avatar.is-emoji {
+    font-size: 1.35rem;
+  }
+
+  .tile__name {
+    align-self: end;
+    font-size: 0.95rem;
+  }
+
+  .tile__price {
+    align-self: start;
+    font-size: 0.95rem;
+  }
+
+  .tile__badge {
+    top: 4px;
+    left: 36px;
+    right: auto;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    font-size: 0.8rem;
   }
 
   .sale__cart {
@@ -1988,6 +2027,18 @@ h2 {
 
   .list-row .switch {
     display: none;
+  }
+}
+
+/* Telefoni molto stretti (320px): la barra del carrello tiene una riga sola. */
+@media (max-width: 360px) {
+  .cart-bar span,
+  .cart-bar strong {
+    white-space: nowrap;
+  }
+
+  .cart-bar__cta {
+    display: none !important;
   }
 }
 
