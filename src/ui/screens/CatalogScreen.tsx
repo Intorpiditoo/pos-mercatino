@@ -73,12 +73,12 @@ export function CatalogScreen() {
               ))}
             </select>
           </div>
-          <ul className="list">
+          <ul className="list list--cards">
             {visible.map((p) => {
               const cat = p.categoryId ? categoryById.get(p.categoryId) : undefined;
               return (
                 <li key={p.id} className={`list-row${p.active ? '' : ' is-inactive'}`}>
-                  <span className="avatar" style={{ ['--tile' as string]: cat?.color ?? '#64748b' }}>
+                  <span className={`avatar${p.emoji ? ' is-emoji' : ''}`} style={{ ['--tile' as string]: cat?.color ?? '#64748b' }}>
                     {p.emoji || initials(p.name)}
                   </span>
                   <div className="list-row__main">
@@ -109,7 +109,7 @@ export function CatalogScreen() {
           <p className="hint">I prodotti non si eliminano: disattivandoli spariscono dalla vendita ma restano nello storico.</p>
         </>
       ) : (
-        <ul className="list">
+        <ul className="list list--cards">
           {(categories ?? []).map((c) => (
             <li key={c.id} className="list-row">
               <span className="swatch" style={{ background: c.color }} />

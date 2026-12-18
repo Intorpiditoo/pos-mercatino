@@ -215,7 +215,7 @@ function ProductTile({ product, category, quantity, onAdd }: { product: Product;
       onClick={onAdd}
       aria-label={`${product.name}, ${formatEuro(product.priceCents)}${quantity ? `, ${quantity} nel carrello` : ''}`}
     >
-      <span className="tile__avatar">{product.emoji || initials(product.name)}</span>
+      <span className={`tile__avatar${product.emoji ? ' is-emoji' : ''}`}>{product.emoji || initials(product.name)}</span>
       <span className="tile__name">{product.name}</span>
       <span className="tile__price">{formatEuro(product.priceCents)}</span>
       {quantity > 0 && <span className="tile__badge">{quantity}</span>}

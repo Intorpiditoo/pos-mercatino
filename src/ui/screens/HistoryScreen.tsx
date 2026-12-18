@@ -20,6 +20,9 @@ import { exportCsv } from '../files';
 import { receiptFor } from '../receiptActions';
 import { sales } from '../services';
 
+// Da questa larghezza il dettaglio della vendita sta a fianco dell'elenco (vedi styles.css).
+const WIDE_QUERY = '(min-width: 1100px)';
+
 const DAY_FORMAT = new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
 const TIME_FORMAT = new Intl.DateTimeFormat('it-IT', { hour: '2-digit', minute: '2-digit' });
 
@@ -43,6 +46,7 @@ export function HistoryScreen({ appSettings }: { appSettings: AppSettings }) {
   const groups = useMemo(() => groupByDay(filtered), [filtered]);
   const pending = (all ?? []).filter((s) => s.status === 'PENDING');
   const selected = useLiveQuery(() => (selectedId ? sales.get(selectedId) : null), [selectedId, all]);
+  const wide = useMediaQuery(WIDE_QUERY);
 
   const set = <K extends keyof SalesFilter>(key: K, value: SalesFilter[K]) => setFilter((f) => ({ ...f, [key]: value }));
 
@@ -117,7 +121,7 @@ export function HistoryScreen({ appSettings }: { appSettings: AppSettings }) {
               <header className="day__header">
                 <h2>{dayLabel(g.day)}</h2>
                 <span className="muted">
-                  {g.summary.completedCount} vendite · contanti {formatEuro(g.summary.cashCents)} · carta {formatEuro(g.summary.cardCents)}
+                  {g.summary.completedCount === 1 ? '1 vendita' : `${g.summary.completedCount} vendite`} · contanti {formatEuro(g.summary.cashCents)} · carta {formatEuro(g.summary.cardCents)}
                 </span>
                 <strong>{formatEuro(g.summary.totalCents)}</strong>
               </header>
@@ -153,9 +157,17 @@ export function HistoryScreen({ appSettings }: { appSettings: AppSettings }) {
           <SaleDetail
             data={selected}
             appSettings={appSettings}
+            wide={wide}
             onClose={() => setSelectedId(null)}
             onAction={(kind) => setAction({ kind, sale: selected.sale })}
           />
+        )}
+        {!selectedId && wide && groups.length > 0 && (
+          <aside className="history__detail history__detail--empty">
+            <Icon name="history" size={32} />
+            <h2>Nessuna vendita selezionata</h2>
+            <p>Scegli una vendita dall&apos;elenco per vedere lo scontrino, ristamparlo o inviarlo, e per stornarla.</p>
+          </aside>
         )}
       </div>
 
@@ -205,16 +217,17 @@ function Stat({ label, value, strong }: { label: string; value: string; strong?:
 function SaleDetail({
   data,
   appSettings,
+  wide,
   onClose,
   onAction,
 }: {
   data: NonNullable<Awaited<ReturnType<typeof sales.get>>>;
   appSettings: AppSettings;
+  wide: boolean;
   onClose: () => void;
   onAction: (kind: Action['kind']) => void;
 }) {
   const { sale } = data;
-  const wide = useMediaQuery('(min-width: 1100px)');
   const content = (
     <div className="detail">
       <div className="detail__meta">
