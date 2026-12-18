@@ -160,3 +160,13 @@ describe('dati demo, impostazioni e backup', () => {
     expect(await db.sales.count()).toBe(count);
   });
 });
+
+describe('avvio', () => {
+  it('due inizializzazioni contemporanee non duplicano i dati demo', async () => {
+    const now = new Date(2026, 11, 18, 12, 0).getTime();
+    const results = await Promise.all([seedIfEmpty(db, { now }), seedIfEmpty(db, { now })]);
+    expect(results.filter(Boolean)).toHaveLength(1);
+    const all = await new SalesRepository(db).list();
+    expect(new Set(all.map((s) => s.createdAt)).size).toBe(all.length);
+  });
+});
