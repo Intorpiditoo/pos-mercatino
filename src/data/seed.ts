@@ -68,8 +68,10 @@ async function seedHistory(db: PosDatabase, products: Product[], now: number) {
   for (const daysAgo of days) {
     const start = new Date(today.getFullYear(), today.getMonth(), today.getDate() - daysAgo, 15, 0).getTime();
     const count = 9 + Math.floor(rnd() * 5);
+    let at = start;
     for (let i = 0; i < count; i++) {
-      const at = start + Math.floor((i / count) * 5 * 3600_000 + rnd() * 600_000);
+      // Orari sempre crescenti, così numero progressivo e ora vanno d'accordo.
+      at += Math.floor(((5 * 3600_000) / count) * (0.5 + rnd()));
       let cart: Cart = emptyCart();
       const lines = 1 + Math.floor(rnd() * 3);
       for (let l = 0; l < lines; l++) {
@@ -106,7 +108,13 @@ export interface SeedOptions {
 /** Riempie un database vuoto con i dati demo. Non fa nulla se è già stato inizializzato. */
 export async function seedIfEmpty(db: PosDatabase, options: SeedOptions = {}): Promise<boolean> {
   const settings = new SettingsRepository(db);
-  if ((await db.settings.get('seeded'))?.value) return false;
+  // Controllo e prenotazione nella stessa transazione: due avvii contemporanei non duplicano i dati.
+  const first = await db.transaction('rw', db.settings, async () => {
+    if ((await db.settings.get('seeded'))?.value) return false;
+    await db.settings.put({ key: 'seeded', value: true });
+    return true;
+  });
+  if (!first) return false;
   const now = options.now ?? Date.now();
   const products = buildProducts(now);
   // crypto.subtle è asincrono e non appartiene a IndexedDB: va calcolato prima della transazione,
@@ -119,7 +127,6 @@ export async function seedIfEmpty(db: PosDatabase, options: SeedOptions = {}): P
     await settings.saveLayout(DEFAULT_LAYOUT);
     await settings.saveLogo(options.logo ?? null);
     await settings.savePin(pin);
-    await db.settings.put({ key: 'seeded', value: true });
   });
   if (options.withHistory ?? true) await seedHistory(db, products, now);
   return true;
