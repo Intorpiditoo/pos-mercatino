@@ -34,6 +34,10 @@ Da Impostazioni → Aspetto si cambia il vestito dell'app. Cambiano colori, cara
 
 ![Scelta del tema nelle Impostazioni](docs/screenshots/15-aspetto.png)
 
+| Maglione di Natale | Francobolli |
+|---|---|
+| ![Vendita con il tema Maglione di Natale](docs/screenshots/vendita-maglione.png) | ![Vendita con il tema Francobolli](docs/screenshots/vendita-francobolli.png) |
+
 - **Classico** (predefinito): bianco e pulito, con il colore scelto dall'associazione.
 - **Maglione di Natale**: i prodotti sono disegnati a punti maglia, ogni articolo aggiunge una striscia alla sciarpa del carrello e nello storico ogni giornata è una sciarpa, con una fascia per vendita larga quanto l'importo.
 - **Francobolli**: ogni prodotto è un francobollo con il suo prezzo; toccandolo si timbra con la quantità e l'incasso riuscito riceve il timbro «Pagato».
