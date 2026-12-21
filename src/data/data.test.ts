@@ -146,6 +146,31 @@ describe('dati demo, impostazioni e backup', () => {
     expect(completedTotal).toBe(summarize(all).totalCents);
   });
 
+  it('ricorda il tema scelto, anche nel backup, e parte dal classico', async () => {
+    const settings = new SettingsRepository(db);
+    expect(await settings.getTheme()).toBe('classico');
+    await settings.saveTheme('maglione');
+    expect(await settings.getTheme()).toBe('maglione');
+
+    const backup = JSON.stringify(await exportBackup(db));
+    await settings.saveTheme('classico');
+    await importBackup(db, backup);
+    expect(await settings.getTheme()).toBe('maglione');
+
+    await db.settings.put({ key: 'theme', value: 'sconosciuto' });
+    expect(await settings.getTheme()).toBe('classico');
+  });
+
+  it('salva il disegno scelto per un prodotto e lo mantiene nelle modifiche', async () => {
+    const catalog = new CatalogRepository(db);
+    const draft = { name: 'Sapone', priceCents: 500, categoryId: null, emoji: '', active: true };
+    const p = await catalog.saveProduct({ ...draft, art: 'regalo' });
+    expect(p.art).toBe('regalo');
+    await catalog.setProductActive(p.id, false);
+    expect((await catalog.listProducts())[0].art).toBe('regalo');
+    expect((await catalog.saveProduct({ ...draft, id: p.id })).art).toBeUndefined();
+  });
+
   it('esporta e ripristina tutto il database', async () => {
     await seedIfEmpty(db, { now: new Date(2026, 11, 18).getTime() });
     const backup = await exportBackup(db);

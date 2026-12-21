@@ -6,6 +6,7 @@ import {
   type ReceiptLayoutConfig,
   type StoreInfo,
 } from '../receipt/layout';
+import { parseTheme, type ThemeId } from '../domain/theme';
 import type { StoredBitmap } from '../receipt/monochrome';
 import type { PrinterKind } from '../printer/ReceiptPrinter';
 import type { PinRecord } from '../security/pin';
@@ -58,6 +59,14 @@ export class SettingsRepository {
 
   savePin(record: PinRecord): Promise<void> {
     return this.write('pin', record);
+  }
+
+  async getTheme(): Promise<ThemeId> {
+    return parseTheme(await this.read('theme'));
+  }
+
+  saveTheme(theme: ThemeId): Promise<void> {
+    return this.write('theme', theme);
   }
 
   async getPrinterKind(): Promise<PrinterKind> {

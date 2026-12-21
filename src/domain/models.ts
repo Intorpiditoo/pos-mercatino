@@ -15,6 +15,8 @@ export interface Product {
   priceCents: number;
   /** Emoji facoltativa mostrata sulla tessera al posto delle iniziali. */
   emoji: string;
+  /** Disegno scelto a mano. Se manca, il disegno si ricava dal nome; "none" = usa emoji o iniziali. */
+  art?: string;
   /** I prodotti non si cancellano: si disattivano e spariscono dalla vendita. */
   active: boolean;
   sortOrder: number;

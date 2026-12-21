@@ -59,6 +59,7 @@ export class CatalogRepository {
       sortOrder: draft.sortOrder ?? existing?.sortOrder ?? (await this.db.products.count()),
       createdAt: existing?.createdAt ?? now,
     };
+    if (draft.art) product.art = draft.art;
     await this.db.products.put(product);
     return product;
   }
