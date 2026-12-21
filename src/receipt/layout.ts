@@ -56,7 +56,7 @@ export const DEFAULT_STORE: StoreInfo = {
   website: 'www.example.org',
   contacts: 'info@example.org',
   operator: 'Cassa 1',
-  brandColor: '#1f6f43',
+  brandColor: '#007a5a',
 };
 
 /** Caratteri per riga: 58 mm ≈ 32 caratteri, 80 mm ≈ 48. */

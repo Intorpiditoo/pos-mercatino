@@ -5,6 +5,8 @@ import { formatEuro } from '../../domain/money';
 import type { SaleWithItems } from '../../domain/models';
 import type { PaymentResult, PaymentStage } from '../../payment/PaymentProcessor';
 import { SimulatedCardPayment, type SimulatedTap } from '../../payment/SimulatedCardPayment';
+import { CartScarf, type ScarfUnit } from '../art/Knit';
+import { PaidPostmark } from '../art/Postmark';
 import { Icon } from '../components/Icon';
 import { Keypad } from '../components/Keypad';
 import { Modal } from '../components/Modal';
@@ -30,12 +32,14 @@ const STAGE_TEXT: Record<PaymentStage, string> = {
 interface Props {
   cart: Cart;
   appSettings: AppSettings;
+  /** Le strisce della sciarpa di questa vendita (solo tema Maglione). */
+  scarf: ScarfUnit[];
   /** Chiamato appena un pagamento riesce: il carrello va svuotato. */
   onPaid: () => void;
   onClose: () => void;
 }
 
-export function CheckoutDialog({ cart, appSettings, onPaid, onClose }: Props) {
+export function CheckoutDialog({ cart, appSettings, scarf, onPaid, onClose }: Props) {
   const total = cartTotal(cart);
   const [step, setStep] = useState<Step>({ kind: 'method' });
   const [given, setGiven] = useState(0);
@@ -43,6 +47,8 @@ export function CheckoutDialog({ cart, appSettings, onPaid, onClose }: Props) {
   const tapRef = useRef<((tap: SimulatedTap) => void) | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const operator = appSettings.store.operator;
+  // Il carrello si svuota a pagamento riuscito: nell'esito resta la sciarpa di partenza.
+  const [soldScarf] = useState(scarf);
 
   // Se il dialogo si chiude mentre si aspetta la carta, il pagamento viene annullato.
   useEffect(() => () => abortRef.current?.abort(), []);
@@ -103,9 +109,14 @@ export function CheckoutDialog({ cart, appSettings, onPaid, onClose }: Props) {
       <Modal title={ok ? 'Pagamento riuscito' : 'Pagamento non riuscito'} onClose={onClose} wide={ok}>
         <div className="result">
           <div className="result__main">
-            <div className={`result__badge ${ok ? 'is-ok' : 'is-ko'}`}>
-              <Icon name={ok ? 'check' : 'alert'} size={40} />
-            </div>
+            {ok && appSettings.theme === 'francobolli' ? (
+              <PaidPostmark storeName={appSettings.store.name} at={data.sale.updatedAt} />
+            ) : (
+              <div className={`result__badge ${ok ? 'is-ok' : 'is-ko'}`}>
+                <Icon name={ok ? 'check' : 'alert'} size={36} />
+              </div>
+            )}
+            {ok && <CartScarf units={soldScarf} />}
             <p className="result__total">{formatEuro(data.sale.totalCents)}</p>
             <p className="muted">
               Vendita n. {data.sale.number} · {data.sale.paymentMethod === 'CASH' ? 'Contanti' : 'Carta'}

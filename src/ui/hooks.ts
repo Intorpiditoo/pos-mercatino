@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { emptyCart, parseCart, type Cart } from '../domain/cart';
+import { DEFAULT_THEME, type ThemeId } from '../domain/theme';
 import { DEFAULT_LAYOUT, DEFAULT_STORE, type ReceiptLayoutConfig, type StoreInfo } from '../receipt/layout';
 import { decodeBitmap, type MonoBitmap, type StoredBitmap } from '../receipt/monochrome';
 import type { PrinterKind } from '../printer/ReceiptPrinter';
@@ -48,15 +49,17 @@ export interface AppSettings {
   logo: MonoBitmap | null;
   storedLogo: StoredBitmap | null;
   printerKind: PrinterKind;
+  theme: ThemeId;
 }
 
 export function useAppSettings(): AppSettings | undefined {
   return useLiveQuery(async () => {
-    const [store, layout, storedLogo, printerKind] = await Promise.all([
+    const [store, layout, storedLogo, printerKind, theme] = await Promise.all([
       settings.getStore(),
       settings.getLayout(),
       settings.getLogo(),
       settings.getPrinterKind(),
+      settings.getTheme(),
     ]);
     let logo: MonoBitmap | null = null;
     try {
@@ -64,7 +67,7 @@ export function useAppSettings(): AppSettings | undefined {
     } catch {
       logo = null;
     }
-    return { store, layout, logo, storedLogo, printerKind };
+    return { store, layout, logo, storedLogo, printerKind, theme };
   });
 }
 
@@ -74,6 +77,7 @@ export const FALLBACK_SETTINGS: AppSettings = {
   logo: null,
   storedLogo: null,
   printerKind: 'browser',
+  theme: DEFAULT_THEME,
 };
 
 /**

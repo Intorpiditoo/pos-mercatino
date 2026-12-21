@@ -2,10 +2,13 @@
 // Pagine: prima la rete (per avere sempre l'ultima versione), poi la copia salvata.
 // File statici (JS, CSS, immagini): prima la copia salvata, poi la rete.
 
-const CACHE = 'pos-mercatino-v1';
+const CACHE = 'pos-mercatino-v2';
+
+// I caratteri di tutti i temi: si può cambiare aspetto anche senza rete.
+const FONTS = ['public-sans', 'rubik', 'sofia-sans-semi-condensed'].flatMap((f) => [`./fonts/${f}-latin.woff2`, `./fonts/${f}-latin-ext.woff2`]);
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(['./', './manifest.webmanifest', './logo-demo.svg'])));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(['./', './manifest.webmanifest', './logo-demo.svg', ...FONTS])));
   self.skipWaiting();
 });
 
@@ -33,7 +36,8 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    caches.match(request).then(
+    // ignoreVary: i caratteri si chiedono con l'intestazione Origin, ma si salvano senza.
+    caches.match(request, { ignoreVary: true }).then(
       (cached) =>
         cached ||
         fetch(request).then((response) => {

@@ -28,6 +28,23 @@ Questa è una **demo web funzionante** della stessa architettura: stesso modello
 
 I browser non danno accesso ai pagamenti NFC e supportano solo le stampanti Bluetooth Low Energy: per questo nella demo pagamento e stampa Bluetooth stanno dietro le interfacce `PaymentProcessor` e `ReceiptPrinter`, pronte per essere sostituite dalle implementazioni native.
 
+## Tre aspetti, una sola cassa
+
+Da Impostazioni → Aspetto si cambia il vestito dell'app. Cambiano colori, caratteri e disegni; dati, testi e flussi restano gli stessi.
+
+![Scelta del tema nelle Impostazioni](docs/screenshots/aspetto.png)
+
+| Maglione di Natale | Francobolli |
+|---|---|
+| ![Vendita con il tema Maglione di Natale](docs/screenshots/tema-maglione.png) | ![Vendita con il tema Francobolli](docs/screenshots/tema-francobolli.png) |
+| ![Storico con la sciarpa della giornata](docs/screenshots/tema-maglione-storico.png) | ![Incasso riuscito con il timbro «Pagato»](docs/screenshots/tema-francobolli-pagato.png) |
+
+- **Classico** (predefinito): bianco e pulito, con il colore scelto dall'associazione.
+- **Maglione di Natale**: i prodotti sono disegnati a punti maglia, ogni articolo aggiunge una striscia alla sciarpa del carrello e nello storico ogni giornata è una sciarpa, con una fascia per vendita larga quanto l'importo.
+- **Francobolli**: ogni prodotto è un francobollo con il suo prezzo; toccandolo si timbra con la quantità e l'incasso riuscito riceve il timbro «Pagato».
+
+I disegni dei prodotti sono 21, tutti in SVG nel codice: l'app propone quello giusto dal nome («Vin brulè» → tazza) e si può cambiare dal catalogo, oppure usare un'emoji.
+
 ## Cosa si può provare
 
 - **Vendita**: griglia di prodotti con categorie e ricerca, carrello con quantità e nota, importo libero per le offerte. Il carrello resta salvato anche se si ricarica la pagina.
@@ -35,8 +52,8 @@ I browser non danno accesso ai pagamenti NFC e supportano solo le stampanti Blue
 - **Incasso con carta (simulato)**: in attesa → lettura → autorizzazione → esito. Con «Simula carta rifiutata» la vendita resta nello storico come non riuscita e il carrello è ancora lì per riprovare.
 - **Ricevuta**: stampa, ristampa marcata «COPIA», invio via email con indirizzo facoltativo.
 - **Storico**: vendite per giorno, filtri per metodo, stato e date, totali di contanti e carta, storni e annulli con motivazione obbligatoria, export CSV.
-- **Catalogo**: prodotti e categorie; i prodotti non si cancellano, si disattivano.
-- **Impostazioni** (protette da PIN): dati dell'associazione, i 9 blocchi dello scontrino con anteprima in tempo reale, logo convertito in bianco e nero per la carta termica, stampante, cambio PIN, backup e ripristino, reimpostazione dei dati demo.
+- **Catalogo**: prodotti e categorie, con un disegno per prodotto; i prodotti non si cancellano, si disattivano.
+- **Impostazioni** (protette da PIN): aspetto dell'app, dati dell'associazione, i 9 blocchi dello scontrino con anteprima in tempo reale, logo convertito in bianco e nero per la carta termica, stampante, cambio PIN, backup e ripristino, reimpostazione dei dati demo.
 
 ## Schermate
 
@@ -91,7 +108,8 @@ src/
 ├── printer/     ReceiptPrinter + BluetoothPrinter (Web Bluetooth) + FakePrinter per i test
 ├── data/        database IndexedDB (Dexie): catalogo, vendite, impostazioni, dati demo, backup
 ├── security/    PIN salvato come impronta SHA-256 con sale
-└── ui/          schermate React: Vendita, Catalogo, Storico, Impostazioni
+├── art/         disegni dei prodotti, schemi a punti maglia, colori delle categorie per tema
+└── ui/          schermate React: Vendita, Catalogo, Storico, Impostazioni; un foglio di stile per tema in styles/
 ```
 
 | Specifica Android | Demo web |
@@ -127,7 +145,7 @@ Al primo avvio vengono caricati un catalogo di esempio e due giorni di vendite f
 
 ## Test
 
-84 test automatici su:
+108 test automatici su:
 
 - importi, carrello, resto e tagli rapidi;
 - stati della vendita, numerazione, riepiloghi per giorno e filtri;
@@ -136,9 +154,12 @@ Al primo avvio vengono caricati un catalogo di esempio e due giorni di vendite f
 - ESC/POS: sequenze dei comandi, accenti ed € in PC858 (confrontati con il codec di Python), QR, logo raster;
 - pagamenti: stati del terminale simulato, annullo, carta rifiutata, nessun doppio addebito;
 - database: vendita salvata prima del pagamento, nessuna cancellazione, snapshot dei prezzi, dati demo, backup e ripristino;
-- PIN: formato e impronta con sale.
+- PIN: formato e impronta con sale;
+- aspetto: tema salvato e incluso nel backup, contrasto dei colori, disegno proposto dal nome, schemi a maglia.
 
 La CI esegue lint, test e build a ogni push; il workflow «Pubblica su GitHub Pages» aggiorna la demo online a ogni modifica su `main`.
+
+Le regole grafiche (colori, caratteri, componenti dei tre temi) sono in [`DESIGN.md`](DESIGN.md).
 
 ## Dati e privacy
 

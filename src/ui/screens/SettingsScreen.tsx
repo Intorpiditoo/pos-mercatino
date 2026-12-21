@@ -1,15 +1,20 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { exportBackup, importBackup } from '../../data/backup';
 import { resetDemo } from '../../data/seed';
+import { THEMES, type ThemeId } from '../../domain/theme';
 import { isWebBluetoothAvailable } from '../../printer/BluetoothPrinter';
 import { PrinterError, type PrinterKind } from '../../printer/ReceiptPrinter';
 import { NON_FISCAL_NOTICE, RECEIPT_BLOCKS, type ReceiptLayoutConfig, type StoreInfo } from '../../receipt/layout';
 import { decodeBitmap } from '../../receipt/monochrome';
 import { buildReceipt, sampleSale } from '../../receipt/receipt';
 import { createPinRecord, isValidPin, verifyPin } from '../../security/pin';
+import { Artwork } from '../art/Artwork';
+import { categoryStyle } from '../art/categoryStyle';
+import { KnitDefs } from '../art/Knit';
 import { Confirm } from '../components/Confirm';
 import { Icon } from '../components/Icon';
 import { ReceiptView } from '../components/ReceiptView';
+import { ScreenHeader } from '../components/ScreenHeader';
 import { useToast } from '../components/toast';
 import { useDraft, type AppSettings } from '../hooks';
 import { imageToLogo } from '../logo';
@@ -66,7 +71,9 @@ export function PinGate({ onUnlock }: { onUnlock: () => void }) {
 
   return (
     <div className="pin">
-      <Icon name="lock" size={36} />
+      <span className="pin__icon">
+        <Icon name="lock" size={28} />
+      </span>
       <h1>Impostazioni protette</h1>
       <p className="muted">Inserisci il PIN per modificare scontrino, stampante e dati.</p>
       <div className={`pin__dots${error ? ' is-error' : ''}`} aria-label={`${pin.length} cifre inserite`}>
@@ -119,14 +126,13 @@ export function SettingsScreen({ appSettings, onLock }: { appSettings: AppSettin
 
   return (
     <div className="page page--settings">
-      <header className="page__header">
-        <h1>Impostazioni</h1>
-        <button type="button" className="button button--ghost" onClick={onLock}>
+      <ScreenHeader title="Impostazioni">
+        <button type="button" className="button button--secondary" onClick={onLock}>
           <Icon name="lock" /> Blocca
         </button>
-      </header>
+      </ScreenHeader>
       <nav className="anchor-nav" aria-label="Sezioni">
-        {['Associazione', 'Scontrino', 'Logo', 'Stampante', 'Sicurezza', 'Dati'].map((s) => (
+        {['Aspetto', 'Associazione', 'Scontrino', 'Logo', 'Stampante', 'Sicurezza', 'Dati'].map((s) => (
           <a key={s} href={`#/impostazioni`} onClick={(e) => {
             e.preventDefault();
             document.getElementById(`sez-${s.toLowerCase()}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -138,6 +144,8 @@ export function SettingsScreen({ appSettings, onLock }: { appSettings: AppSettin
 
       <div className="settings">
         <div className="settings__forms">
+          <AppearanceSection theme={appSettings.theme} brandColor={store.brandColor} onBrandColor={(brandColor) => updateStore({ brandColor })} />
+
           <section id="sez-associazione" className="card">
             <h2>Associazione</h2>
             <div className="field-grid">
@@ -146,10 +154,6 @@ export function SettingsScreen({ appSettings, onLock }: { appSettings: AppSettin
               <TextField label="Sito web" value={store.website} onChange={(website) => updateStore({ website })} />
               <TextField label="Contatti" value={store.contacts} onChange={(contacts) => updateStore({ contacts })} />
               <TextField label="Operatore / cassa" value={store.operator} onChange={(operator) => updateStore({ operator })} />
-              <label className="field">
-                <span>Colore dell&apos;app</span>
-                <input type="color" value={store.brandColor} onChange={(e) => updateStore({ brandColor: e.target.value })} />
-              </label>
             </div>
           </section>
 
@@ -201,6 +205,59 @@ export function SettingsScreen({ appSettings, onLock }: { appSettings: AppSettin
         </aside>
       </div>
     </div>
+  );
+}
+
+function AppearanceSection({ theme, brandColor, onBrandColor }: { theme: ThemeId; brandColor: string; onBrandColor: (color: string) => void }) {
+  return (
+    <section id="sez-aspetto" className="card">
+      <h2>Aspetto</h2>
+      {theme !== 'maglione' && <KnitDefs />}
+      <div className="theme-cards">
+        {THEMES.map((t) => (
+          <label key={t.id} className={`theme-card${t.id === theme ? ' is-active' : ''}`}>
+            <input type="radio" name="tema" checked={t.id === theme} onChange={() => settings.saveTheme(t.id)} />
+            <ThemePreview id={t.id} brandColor={brandColor} />
+            <strong>{t.name}</strong>
+            <span className="muted">{t.description}</span>
+          </label>
+        ))}
+      </div>
+      {theme === 'classico' ? (
+        <label className="field field--color">
+          <span>Colore dell&apos;app</span>
+          <input type="color" value={brandColor} onChange={(e) => onBrandColor(e.target.value)} />
+        </label>
+      ) : (
+        <p className="hint">Questo tema ha i suoi colori. Il colore dell&apos;app si sceglie nel tema Classico.</p>
+      )}
+    </section>
+  );
+}
+
+const PREVIEW_PRODUCTS = [
+  { drawing: 'panettone', color: '#b45309' },
+  { drawing: 'brule', color: '#b91c1c' },
+  { drawing: 'stella', color: '#15803d' },
+  { drawing: 'presepe', color: '#1d4ed8' },
+] as const;
+
+/** Miniatura della schermata di vendita, disegnata con le stesse immagini del tema. */
+function ThemePreview({ id, brandColor }: { id: ThemeId; brandColor: string }) {
+  return (
+    <span className={`theme-preview theme-preview--${id}`} style={id === 'classico' ? { ['--p-action' as string]: brandColor } : undefined} aria-hidden="true">
+      <span className="theme-preview__rail" />
+      <span className="theme-preview__grid">
+        {PREVIEW_PRODUCTS.map((s) => (
+          <span key={s.drawing} className="theme-preview__tile" style={categoryStyle(id, s.color)}>
+            <Artwork art={{ kind: 'drawing', id: s.drawing }} theme={id} />
+          </span>
+        ))}
+      </span>
+      <span className="theme-preview__cart">
+        <span className="theme-preview__action" />
+      </span>
+    </span>
   );
 }
 

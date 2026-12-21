@@ -9,18 +9,20 @@ import {
   type SaleStatus,
 } from '../../domain/models';
 import { filterSales, groupByDay, NO_FILTER, summarize, type SalesFilter } from '../../domain/summary';
+import { DayScarf, DayScarfLegend } from '../art/DayScarf';
 import { Confirm } from '../components/Confirm';
 import { Icon } from '../components/Icon';
 import { Modal } from '../components/Modal';
 import { ReceiptActionsBar } from '../components/ReceiptActionsBar';
 import { ReceiptView } from '../components/ReceiptView';
+import { ScreenHeader } from '../components/ScreenHeader';
 import { useToast } from '../components/toast';
 import { useMediaQuery, type AppSettings } from '../hooks';
 import { exportCsv } from '../files';
 import { receiptFor } from '../receiptActions';
 import { sales } from '../services';
 
-// Da questa larghezza il dettaglio della vendita sta a fianco dell'elenco (vedi styles.css).
+// Da questa larghezza il dettaglio della vendita sta a fianco dell'elenco (vedi styles/pages.css).
 const WIDE_QUERY = '(min-width: 1100px)';
 
 const DAY_FORMAT = new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -52,12 +54,11 @@ export function HistoryScreen({ appSettings }: { appSettings: AppSettings }) {
 
   return (
     <div className="page page--history">
-      <header className="page__header">
-        <h1>Storico vendite</h1>
+      <ScreenHeader title="Storico vendite">
         <button type="button" className="button button--secondary" onClick={() => exportCsv(filtered, new Date().toISOString().slice(0, 10))} disabled={filtered.length === 0}>
           <Icon name="download" /> Esporta CSV
         </button>
-      </header>
+      </ScreenHeader>
 
       <div className="filters">
         <label className="field field--compact">
@@ -94,13 +95,13 @@ export function HistoryScreen({ appSettings }: { appSettings: AppSettings }) {
         )}
       </div>
 
-      <div className="stats">
-        <Stat label="Totale incassato" value={formatEuro(summary.totalCents)} strong />
-        <Stat label="Contanti" value={formatEuro(summary.cashCents)} />
-        <Stat label="Carta" value={formatEuro(summary.cardCents)} />
-        <Stat label="Vendite completate" value={String(summary.completedCount)} />
-        <Stat label="Non riuscite, annullate o stornate" value={String(summary.otherCount)} />
-      </div>
+      <dl className="totals">
+        <Total label="Totale incassato" value={formatEuro(summary.totalCents)} main />
+        <Total label="Contanti" value={formatEuro(summary.cashCents)} />
+        <Total label="Carta" value={formatEuro(summary.cardCents)} />
+        <Total label="Vendite completate" value={String(summary.completedCount)} />
+        <Total label="Non riuscite, annullate o stornate" value={String(summary.otherCount)} />
+      </dl>
 
       {pending.length > 0 && (
         <div className="notice notice--warning">
@@ -116,6 +117,7 @@ export function HistoryScreen({ appSettings }: { appSettings: AppSettings }) {
 
       <div className="history">
         <div className="history__list">
+          {appSettings.theme === 'maglione' && groups.length > 0 && <DayScarfLegend />}
           {groups.map((g) => (
             <section key={g.day} className="day">
               <header className="day__header">
@@ -125,6 +127,7 @@ export function HistoryScreen({ appSettings }: { appSettings: AppSettings }) {
                 </span>
                 <strong>{formatEuro(g.summary.totalCents)}</strong>
               </header>
+              {appSettings.theme === 'maglione' && <DayScarf sales={g.sales} summary={g.summary} columns={wide ? 96 : 56} />}
               <ul className="list">
                 {g.sales.map((s) => (
                   <li key={s.id}>
@@ -133,8 +136,8 @@ export function HistoryScreen({ appSettings }: { appSettings: AppSettings }) {
                       className={`list-row list-row--button${s.id === selectedId ? ' is-selected' : ''}`}
                       onClick={() => setSelectedId(s.id)}
                     >
-                      <span className="avatar avatar--plain">
-                        <Icon name={s.paymentMethod === 'CASH' ? 'cash' : 'card'} size={18} />
+                      <span className="method-icon">
+                        <Icon name={s.paymentMethod === 'CASH' ? 'cash' : 'card'} size={20} />
                       </span>
                       <div className="list-row__main">
                         <strong>N. {s.number}</strong>
@@ -205,11 +208,11 @@ export function HistoryScreen({ appSettings }: { appSettings: AppSettings }) {
   );
 }
 
-function Stat({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
+function Total({ label, value, main }: { label: string; value: string; main?: boolean }) {
   return (
-    <div className={`stat${strong ? ' stat--strong' : ''}`}>
-      <span>{label}</span>
-      <strong>{value}</strong>
+    <div className={main ? 'is-main' : undefined}>
+      <dt>{label}</dt>
+      <dd>{value}</dd>
     </div>
   );
 }
