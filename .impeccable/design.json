@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T14:04:04+00:00",
+  "title": "Design System: POS Mercatino di Natale",
+  "extensions": {
+    "colorMeta": {
+      "verde-cassa": {
+        "role": "primary",
+        "displayName": "Verde cassa",
+        "canonical": "#007a5a",
+        "tonalRamp": [
+          "#0b4133",
+          "#008763",
+          "#00c18e",
+          "#00fbb9",
+          "#37ffca",
+          "#71ffda",
+          "#abffe9",
+          "#e9fbf6"
+        ]
+      },
+      "fondo": {
+        "role": "neutral",
+        "displayName": "Fondo",
+        "canonical": "#f1f2f3",
+        "tonalRamp": [
+          "#242628",
+          "#3e4349",
+          "#596168",
+          "#747e87",
+          "#939ba3",
+          "#b3b8bd",
+          "#d2d5d8",
+          "#f2f2f3"
+        ]
+      },
+      "superficie": {
+        "role": "neutral",
+        "displayName": "Superficie",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
+        ]
+      },
+      "superficie-tenue": {
+        "role": "neutral",
+        "displayName": "Superficie tenue",
+        "canonical": "#f6f6f7",
+        "tonalRamp": [
+          "#252528",
+          "#3f3f47",
+          "#5b5b66",
+          "#767685",
+          "#9595a1",
+          "#b4b4bc",
+          "#d3d3d8",
+          "#f2f2f3"
+        ]
+      },
+      "inchiostro": {
+        "role": "neutral",
+        "displayName": "Inchiostro",
+        "canonical": "#1a1c1d",
+        "tonalRamp": [
+          "#252728",
+          "#404547",
+          "#5b6266",
+          "#778085",
+          "#959da0",
+          "#b4b9bc",
+          "#d3d6d7",
+          "#f2f2f3"
+        ]
+      },
+      "inchiostro-tenue": {
+        "role": "neutral",
+        "displayName": "Inchiostro tenue",
+        "canonical": "#5c5f62",
+        "tonalRamp": [
+          "#252627",
+          "#414346",
+          "#5d6164",
+          "#7a7e82",
+          "#989b9e",
+          "#b6b8ba",
+          "#d4d5d6",
+          "#f2f2f3"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Linea",
+        "canonical": "#e1e3e5",
+        "tonalRamp": [
+          "#242628",
+          "#3f4348",
+          "#5a6167",
+          "#757e87",
+          "#949ba2",
+          "#b3b8bd",
+          "#d2d5d8",
+          "#f2f2f3"
+        ]
+      },
+      "bordo-campo": {
+        "role": "neutral",
+        "displayName": "Bordo campo",
+        "canonical": "#8c9196",
+        "tonalRamp": [
+          "#252627",
+          "#404346",
+          "#5c6165",
+          "#787e83",
+          "#969b9f",
+          "#b5b8bb",
+          "#d3d5d7",
+          "#f2f2f3"
+        ]
+      },
+      "esito-buono": {
+        "role": "status",
+        "displayName": "Esito buono",
+        "canonical": "#0b6b41",
+        "tonalRamp": [
+          "#103c29",
+          "#0d7a4a",
+          "#12af6a",
+          "#17e48a",
+          "#49eca5",
+          "#7ef2bf",
+          "#b3f7d9",
+          "#ebfaf3"
+        ]
+      },
+      "pericolo": {
+        "role": "status",
+        "displayName": "Pericolo",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#391513",
+          "#731913",
+          "#a5231c",
+          "#d72e24",
+          "#e25b53",
+          "#eb8b85",
+          "#f3bab7",
+          "#f9edec"
+        ]
+      },
+      "avviso": {
+        "role": "status",
+        "displayName": "Avviso",
+        "canonical": "#7a4a00",
+        "tonalRamp": [
+          "#412c0b",
+          "#875200",
+          "#c17500",
+          "#fb9800",
+          "#ffb037",
+          "#ffc771",
+          "#ffdeab",
+          "#fbf4e9"
+        ]
+      },
+      "maglione-mirtillo": {
+        "role": "neutral",
+        "displayName": "Mirtillo",
+        "canonical": "#4a1d3f",
+        "tonalRamp": [
+          "#321b2c",
+          "#612652",
+          "#8b3676",
+          "#b5479a",
+          "#c76fb1",
+          "#d799c8",
+          "#e7c3de",
+          "#f6eef4"
+        ]
+      },
+      "maglione-cipria": {
+        "role": "neutral",
+        "displayName": "Cipria",
+        "canonical": "#f4ebf0",
+        "tonalRamp": [
+          "#2e1e27",
+          "#573046",
+          "#7d4564",
+          "#a25982",
+          "#b87e9e",
+          "#cda3ba",
+          "#e1c9d6",
+          "#f5f0f3"
+        ]
+      },
+      "maglione-prugna": {
+        "role": "neutral",
+        "displayName": "Prugna",
+        "canonical": "#2c1026",
+        "tonalRamp": [
+          "#331a2d",
+          "#632455",
+          "#8e337a",
+          "#b8439f",
+          "#ca6cb6",
+          "#d997cb",
+          "#e9c2e0",
+          "#f6eef5"
+        ]
+      },
+      "maglione-lampone": {
+        "role": "primary",
+        "displayName": "Lampone",
+        "canonical": "#c7254e",
+        "tonalRamp": [
+          "#39141d",
+          "#72152d",
+          "#a31e40",
+          "#d42753",
+          "#e05679",
+          "#e987a0",
+          "#f2b8c7",
+          "#f8ecef"
+        ]
+      },
+      "maglione-linea": {
+        "role": "neutral",
+        "displayName": "Linea Maglione",
+        "canonical": "#ead9e3",
+        "tonalRamp": [
+          "#2e1f28",
+          "#573047",
+          "#7c4565",
+          "#a25984",
+          "#b87ea0",
+          "#cca3bc",
+          "#e1c9d7",
+          "#f5f0f3"
+        ]
+      },
+      "francobolli-buca-lettere": {
+        "role": "primary",
+        "displayName": "Rosso buca delle lettere",
+        "canonical": "#b3141b",
+        "tonalRamp": [
+          "#3c1113",
+          "#790e12",
+          "#ae131a",
+          "#e21922",
+          "#eb4b52",
+          "#f17f84",
+          "#f7b4b7",
+          "#f9ebec"
+        ]
+      },
+      "francobolli-busta": {
+        "role": "neutral",
+        "displayName": "Busta",
+        "canonical": "#c9d6e1",
+        "tonalRamp": [
+          "#1f272e",
+          "#304557",
+          "#45637c",
+          "#5a81a2",
+          "#7e9db7",
+          "#a4bacc",
+          "#c9d6e1",
+          "#f0f2f5"
+        ]
+      },
+      "francobolli-inchiostro": {
+        "role": "neutral",
+        "displayName": "Inchiostro Francobolli",
+        "canonical": "#16202c",
+        "tonalRamp": [
+          "#1d252f",
+          "#2d415a",
+          "#405e81",
+          "#547aa8",
+          "#7998bc",
+          "#a0b6d0",
+          "#c7d4e3",
+          "#eff2f5"
+        ]
+      },
+      "francobolli-linea": {
+        "role": "neutral",
+        "displayName": "Linea Francobolli",
+        "canonical": "#d3dee7",
+        "tonalRamp": [
+          "#1e272e",
+          "#304557",
+          "#44637d",
+          "#5981a3",
+          "#7d9eb8",
+          "#a3bacd",
+          "#c9d6e1",
+          "#f0f3f5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Importo nelle finestre di incasso e di esito."
+      },
+      "total": {
+        "displayName": "Totale",
+        "purpose": "Totale del carrello."
+      },
+      "headline": {
+        "displayName": "Titolo schermata",
+        "purpose": "Un solo h1 per schermata."
+      },
+      "title": {
+        "displayName": "Titolo sezione",
+        "purpose": "Sezioni, finestre, giornate."
+      },
+      "body": {
+        "displayName": "Testo",
+        "purpose": "Nomi, campi, elenchi."
+      },
+      "label": {
+        "displayName": "Etichetta",
+        "purpose": "Etichette dei campi."
+      },
+      "receipt": {
+        "displayName": "Scontrino",
+        "purpose": "Solo anteprima e stampa della ricevuta."
+      },
+      "maglione-body": {
+        "displayName": "Testo Maglione",
+        "purpose": "Tutta l'interfaccia nel tema Maglione di Natale."
+      },
+      "francobolli-body": {
+        "displayName": "Testo Francobolli",
+        "purpose": "Tutta l'interfaccia nel tema Francobolli."
+      },
+      "francobolli-price": {
+        "displayName": "Prezzo Francobolli",
+        "purpose": "Il prezzo bianco sul francobollo."
+      }
+    },
+    "shadows": [
+      {
+        "name": "riposo",
+        "value": "0 1px 2px rgb(26 28 29 / 10%)",
+        "purpose": "Tessere ed elenchi, tema Classico."
+      },
+      {
+        "name": "sospeso",
+        "value": "0 16px 48px rgb(26 28 29 / 22%)",
+        "purpose": "Finestre e notifiche."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Ingressi e pressioni."
+      },
+      {
+        "name": "knit",
+        "value": "0.42s steps(24, end)",
+        "purpose": "La striscia appena aggiunta si lavora da sinistra a destra."
+      },
+      {
+        "name": "thump",
+        "value": "0.2s ease",
+        "purpose": "Il timbro cade sulla tessera."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "telefono",
+        "value": "820px"
+      },
+      {
+        "name": "colonna-singola",
+        "value": "1100px"
+      },
+      {
+        "name": "monitor-grande",
+        "value": "1600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Pulsante primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "L'azione principale della schermata.",
+      "html": "<button class=\"ds-primary\">Nuovo prodotto</button>",
+      "css": ".ds-primary{font-family:'Public Sans',system-ui,sans-serif;min-height:48px;padding:0 18px;border:0;border-radius:8px;background:#007a5a;color:#fff;font-size:16px;font-weight:650;cursor:pointer;transition:background .15s}.ds-primary:hover{background:#006b4f}.ds-primary:active{transform:translateY(1px)}.ds-primary:focus-visible{outline:3px solid #1a1c1d;outline-offset:2px;}"
+    },
+    {
+      "name": "Incassa",
+      "kind": "button",
+      "refersTo": "button-checkout",
+      "description": "Il pulsante più grande: chiude la vendita.",
+      "html": "<button class=\"ds-pay\">Incassa 39,00 €</button>",
+      "css": ".ds-pay{font-family:'Public Sans',system-ui,sans-serif;width:320px;min-height:64px;border:0;border-radius:8px;background:#007a5a;color:#fff;font-size:20px;font-weight:700;cursor:pointer}.ds-pay:hover{background:#006b4f}.ds-pay:active{transform:translateY(1px)}.ds-pay:focus-visible{outline:3px solid #1a1c1d;outline-offset:2px;}"
+    },
+    {
+      "name": "Pulsante secondario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Azioni accanto alla principale.",
+      "html": "<button class=\"ds-secondary\">Esporta CSV</button>",
+      "css": ".ds-secondary{font-family:'Public Sans',system-ui,sans-serif;min-height:48px;padding:0 18px;border:1px solid #8c9196;border-radius:8px;background:#fff;color:#1a1c1d;font-size:16px;font-weight:650;cursor:pointer}.ds-secondary:hover{background:#f1f1f1}.ds-secondary:active{transform:translateY(1px)}.ds-secondary:focus-visible{outline:3px solid #1a1c1d;outline-offset:2px;}"
+    },
+    {
+      "name": "Categorie",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filtro per categoria; quella attiva è scura.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-on\">Tutti</button><button class=\"ds-chip\"><i></i>Dolci</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px}.ds-chip{font-family:'Public Sans',system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #e1e3e5;border-radius:999px;background:#fff;color:#1a1c1d;font-size:16px;font-weight:600;cursor:pointer}.ds-chip i{width:11px;height:11px;border-radius:50%;background:#b45309}.ds-chip:hover{border-color:#8c9196}.ds-chip:active{background:#f6f6f7}.ds-chip.ds-on{background:#1a1c1d;border-color:#1a1c1d;color:#fff}.ds-chip:focus-visible{outline:3px solid #1a1c1d;outline-offset:2px;}"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Etichetta sopra, bordo a 3:1.",
+      "html": "<label class=\"ds-field\"><span>Nota (facoltativa)</span><input placeholder=\"es. confezione regalo\"></label>",
+      "css": ".ds-field{font-family:'Public Sans',system-ui,sans-serif;display:flex;flex-direction:column;gap:6px;width:280px}.ds-field span{font-size:14px;font-weight:600;color:#5c5f62}.ds-field input{font:inherit;min-height:48px;padding:0 12px;border:1px solid #8c9196;border-radius:8px;color:#1a1c1d}.ds-field input::placeholder{color:#5c5f62}.ds-field input:hover{border-color:#5c5f62}.ds-field input:focus-visible{outline:3px solid #99cabd;border-color:#007a5a}"
+    },
+    {
+      "name": "Voce di navigazione",
+      "kind": "nav",
+      "refersTo": "nav-rail",
+      "description": "Icona e testo nella barra a sinistra.",
+      "html": "<a class=\"ds-nav\" href=\"#\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z\"/></svg>Catalogo</a>",
+      "css": ".ds-nav{font-family:'Public Sans',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:88px;min-height:68px;border-radius:8px;background:#e9f3f0;color:#007a5a;font-size:13px;font-weight:600;text-decoration:none}.ds-nav svg{width:22px;fill:none;stroke:currentColor;stroke-width:2}.ds-nav:hover{background:#dcece7}.ds-nav:focus-visible{outline:3px solid #1a1c1d;outline-offset:2px;}"
+    },
+    {
+      "name": "Tessera prodotto, Classico",
+      "kind": "card",
+      "refersTo": "product-tile",
+      "description": "Prodotto nel carrello: bordo e numero nel colore d'azione.",
+      "html": "<button class=\"ds-tile\"><span class=\"ds-art\"><svg viewBox=\"0 0 48 48\"><path d=\"M24 4l6 13 14 1.5-10.5 9.5 3 14L24 35l-12.500 7 3-14L4 18.500 18 17z\" fill=\"#15803d\"/></svg></span><b>Stella in feltro</b><strong>6,00 €</strong><em>2</em></button>",
+      "css": ".ds-tile{font-family:'Public Sans',system-ui,sans-serif;position:relative;display:grid;grid-template-rows:auto 1fr auto;justify-items:start;gap:7px;width:180px;min-height:154px;padding:12px;border:1px solid #007a5a;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px #007a5a;color:#1a1c1d;text-align:left;cursor:pointer;transition:transform .1s}.ds-tile .ds-art{width:54px;height:54px;padding:5px;border-radius:8px;background:#eaf4ed;box-sizing:border-box}.ds-tile b{font-size:16px;font-weight:600}.ds-tile strong{font-size:18px}.ds-tile em{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:#007a5a;color:#fff;font:750 17px/34px inherit;font-style:normal;line-height:34px;text-align:center}.ds-tile:hover{background:#fcfcfc}.ds-tile:active{transform:scale(.975)}.ds-tile:focus-visible{outline:3px solid #1a1c1d;outline-offset:2px;}"
+    },
+    {
+      "name": "Tessera prodotto, Francobolli",
+      "kind": "custom",
+      "description": "Tinta piena della categoria, dentellatura e prezzo bianco.",
+      "html": "<button class=\"ds-stamp\"><strong>15,00 <small>€</small></strong><b>Pandoro</b></button>",
+      "css": ".ds-stamp{font-family:'Sofia Sans Semi Condensed','Arial Narrow',sans-serif;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;width:176px;height:186px;padding:17px;border:0;background:none;color:#fff;text-align:left;cursor:pointer}.ds-stamp::before{content:'';position:absolute;inset:0;z-index:-2;background:#fff;-webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 8px) calc(100% - 8px) no-repeat,radial-gradient(circle 3.4px,#0000 97%,#000) round -5.5px -5.5px/11px 11px;mask:linear-gradient(#000 0 0) center/calc(100% - 8px) calc(100% - 8px) no-repeat,radial-gradient(circle 3.4px,#0000 97%,#000) round -5.5px -5.5px/11px 11px}.ds-stamp::after{content:'';position:absolute;inset:8px;z-index:-1;background:#ac6200}.ds-stamp strong{font-size:36px;font-weight:900;line-height:.95}.ds-stamp small{font-size:.55em}.ds-stamp b{font-size:18px}.ds-stamp:hover::after{background:#a35d00}.ds-stamp:active{transform:scale(.975)}.ds-stamp:focus-visible{outline:3px solid #16202c;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Una cassa sola, tre vestiti",
+    "overview": "La struttura è quella di una cassa che si capisce senza spiegazioni: barra a sinistra, prodotti al centro, carrello a destra con il totale grande e «Incassa» sempre in vista. Non cambia mai. Cambia il vestito, scelto da Impostazioni → Aspetto.\n\n**Classico**, il predefinito, è lo standard delle casse moderne fatto bene: bianco, grigi neutri, un solo colore d'azione scelto dall'associazione. **Maglione di Natale** lavora tutto a punti maglia: disegni, quantità, sciarpa del carrello, sciarpa della giornata. **Francobolli** affranca ogni vendita: tessere a tinta piena con dentellatura e timbri veri. I due temi festivi evitano il rosso-verde-oro da vetrina.",
+    "keyCharacteristics": [
+      "Una sola disposizione in `base.css` e `pages.css`; ogni tema è un foglio che cambia valori e pochi componenti.",
+      "Il numero è il protagonista: prezzi, quantità e totale pesano più di tutto il resto.",
+      "Il tema si vede dove si tocca (tessere, carrello, esito), mai dove si legge (moduli, elenchi).",
+      "Tutto funziona offline: caratteri nel progetto, disegni in SVG nel codice."
+    ],
+    "rules": [
+      {
+        "name": "Un solo colore d'azione",
+        "body": "Per tema c'è un colore che vuol dire «premi qui». Non si usa per decorare né per le categorie.",
+        "section": "colors"
+      },
+      {
+        "name": "Rosso non è acceso",
+        "body": "Nei temi rossi interruttori e caselle attive sono verdi (`--on`), la riga aperta è neutra (`--picked`) e i pulsanti distruttivi sono solo bordati: il rosso pieno resta all'incasso.",
+        "section": "colors"
+      },
+      {
+        "name": "Mai solo colore",
+        "body": "Contanti e carta hanno anche icona, testo e motivo a maglia diverso; le quantità sono sempre scritte.",
+        "section": "colors"
+      },
+      {
+        "name": "Cifre allineate",
+        "body": "Gli importi usano cifre a larghezza fissa. In Rubik valgono solo sugli importi, perché altrimenti staccano parentesi e punti.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do mettere le differenze tra temi nelle variabili di `:root` e, solo se serve, nel foglio del tema.",
+      "Do usare `Artwork` per ogni immagine di prodotto: sceglie da solo forme piatte o maglia.",
+      "Do passare da `categoryStyle(tema, colore)` per colorare una categoria.",
+      "Do tenere le animazioni tra 0,15 e 0,42 s e rispettare il movimento ridotto.",
+      "Do aggiungere i nuovi caratteri a `public/fonts/` e all'elenco in `public/sw.js`, altrimenti mancano offline."
+    ],
+    "donts": [
+      "Don't mettere punti maglia, dentellature o motivi sotto un testo.",
+      "Don't usare il rosso pieno per «attivo» o «selezionato» nei temi rossi.",
+      "Don't usare emoji come icone dell'interfaccia: sono ammesse solo come immagine scelta per un prodotto.",
+      "Don't caricare caratteri o immagini da altri siti.",
+      "Don't dare un tema allo scontrino."
+    ]
+  }
+}
