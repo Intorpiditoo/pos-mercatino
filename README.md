@@ -4,7 +4,7 @@ Cassa (POS) per il mercatino di Natale di un'associazione: catalogo prodotti, ve
 
 **Demo online:** https://intorpiditoo.github.io/pos-mercatino/ (PIN delle impostazioni: `1234`)
 
-![Schermata di vendita](docs/screenshots/vendita.png)
+![Schermata di vendita](docs/screenshots/01-vendita.png)
 
 ## Da dove nasce
 
@@ -32,12 +32,7 @@ I browser non danno accesso ai pagamenti NFC e supportano solo le stampanti Blue
 
 Da Impostazioni → Aspetto si cambia il vestito dell'app. Cambiano colori, caratteri e disegni; dati, testi e flussi restano gli stessi.
 
-![Scelta del tema nelle Impostazioni](docs/screenshots/aspetto.png)
-
-| Maglione di Natale | Francobolli |
-|---|---|
-| ![Vendita con il tema Maglione di Natale](docs/screenshots/tema-maglione.png) | ![Vendita con il tema Francobolli](docs/screenshots/tema-francobolli.png) |
-| ![Storico con la sciarpa della giornata](docs/screenshots/tema-maglione-storico.png) | ![Incasso riuscito con il timbro «Pagato»](docs/screenshots/tema-francobolli-pagato.png) |
+![Scelta del tema nelle Impostazioni](docs/screenshots/15-aspetto.png)
 
 - **Classico** (predefinito): bianco e pulito, con il colore scelto dall'associazione.
 - **Maglione di Natale**: i prodotti sono disegnati a punti maglia, ogni articolo aggiunge una striscia alla sciarpa del carrello e nello storico ogni giornata è una sciarpa, con una fascia per vendita larga quanto l'importo.
@@ -57,23 +52,62 @@ I disegni dei prodotti sono 21, tutti in SVG nel codice: l'app propone quello gi
 
 ## Schermate
 
-| Incasso in contanti | Ricevuta |
-|---|---|
-| ![Incasso in contanti](docs/screenshots/contanti.png) | ![Pagamento riuscito con anteprima della ricevuta](docs/screenshots/ricevuta.png) |
+Tutte con il tema predefinito, su tablet in orizzontale.
 
-| Pagamento con carta (simulato) | Storico |
-|---|---|
-| ![Lettore contactless simulato](docs/screenshots/carta.png) | ![Storico vendite con dettaglio](docs/screenshots/storico.png) |
+### Vendita e incasso
 
-| Impostazioni dello scontrino | Catalogo |
+| Importo libero per le offerte | Scelta del metodo di pagamento |
 |---|---|
-| ![Blocchi dello scontrino e anteprima](docs/screenshots/impostazioni.png) | ![Catalogo prodotti](docs/screenshots/catalogo.png) |
+| ![Importo libero per le offerte](docs/screenshots/02-importo-libero.png) | ![Scelta del metodo di pagamento](docs/screenshots/03-incassa.png) |
 
-Su telefono il carrello si apre dal basso:
+| Incasso in contanti con il resto | Pagamento riuscito e ricevuta |
+|---|---|
+| ![Incasso in contanti con il resto](docs/screenshots/04-contanti.png) | ![Pagamento riuscito e ricevuta](docs/screenshots/05-pagamento-riuscito.png) |
+
+| Invio della ricevuta via email | Pagamento con carta (simulato) |
+|---|---|
+| ![Invio della ricevuta via email](docs/screenshots/06-ricevuta-email.png) | ![Pagamento con carta (simulato)](docs/screenshots/07-carta.png) |
+
+| Carta rifiutata: il carrello resta pieno |
+|---|
+| ![Carta rifiutata: il carrello resta pieno](docs/screenshots/08-carta-rifiutata.png) |
+
+### Catalogo e storico
+
+| Prodotti | Modifica di un prodotto e del suo disegno |
+|---|---|
+| ![Prodotti](docs/screenshots/09-catalogo.png) | ![Modifica di un prodotto e del suo disegno](docs/screenshots/10-modifica-prodotto.png) |
+
+| Categorie | Storico con il dettaglio della vendita |
+|---|---|
+| ![Categorie](docs/screenshots/11-categorie.png) | ![Storico con il dettaglio della vendita](docs/screenshots/12-storico.png) |
+
+| Storno con motivazione obbligatoria |
+|---|
+| ![Storno con motivazione obbligatoria](docs/screenshots/13-storno.png) |
+
+### Impostazioni
+
+| Accesso con PIN | Blocchi dello scontrino con anteprima |
+|---|---|
+| ![Accesso con PIN](docs/screenshots/14-pin.png) | ![Blocchi dello scontrino con anteprima](docs/screenshots/16-scontrino.png) |
+
+| Logo per la carta termica | Stampante, sicurezza e dati |
+|---|---|
+| ![Logo per la carta termica](docs/screenshots/17-logo.png) | ![Stampante, sicurezza e dati](docs/screenshots/18-stampante-sicurezza-dati.png) |
+
+### Su telefono
+
+Il carrello si apre dal basso.
 
 <p>
-  <img src="docs/screenshots/telefono-vendita.png" alt="Vendita su telefono" width="280">
-  <img src="docs/screenshots/telefono-carta.png" alt="Pagamento con carta su telefono" width="280">
+  <img src="docs/screenshots/telefono-1-vendita.png" alt="Vendita su telefono" width="200">
+  <img src="docs/screenshots/telefono-2-carrello.png" alt="Carrello su telefono" width="200">
+  <img src="docs/screenshots/telefono-3-carta.png" alt="Pagamento con carta su telefono" width="200">
+  <img src="docs/screenshots/telefono-4-esito.png" alt="Pagamento riuscito su telefono" width="200">
+  <img src="docs/screenshots/telefono-5-storico.png" alt="Storico su telefono" width="200">
+  <img src="docs/screenshots/telefono-6-catalogo.png" alt="Catalogo su telefono" width="200">
+  <img src="docs/screenshots/telefono-7-impostazioni.png" alt="Impostazioni su telefono" width="200">
 </p>
 
 ## Regole del dominio
@@ -145,7 +179,7 @@ Al primo avvio vengono caricati un catalogo di esempio e due giorni di vendite f
 
 ## Test
 
-108 test automatici su:
+110 test automatici su:
 
 - importi, carrello, resto e tagli rapidi;
 - stati della vendita, numerazione, riepiloghi per giorno e filtri;
@@ -155,7 +189,8 @@ Al primo avvio vengono caricati un catalogo di esempio e due giorni di vendite f
 - pagamenti: stati del terminale simulato, annullo, carta rifiutata, nessun doppio addebito;
 - database: vendita salvata prima del pagamento, nessuna cancellazione, snapshot dei prezzi, dati demo, backup e ripristino;
 - PIN: formato e impronta con sale;
-- aspetto: tema salvato e incluso nel backup, contrasto dei colori, disegno proposto dal nome, schemi a maglia.
+- aspetto: tema salvato e incluso nel backup, contrasto dei colori, disegno proposto dal nome, schemi a maglia;
+- offline: alla prima visita si salvano pagina, codice, stile e caratteri.
 
 La CI esegue lint, test e build a ogni push; il workflow «Pubblica su GitHub Pages» aggiorna la demo online a ogni modifica su `main`.
 
