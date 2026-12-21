@@ -1,18 +1,22 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
+import { CATEGORY_COLORS, categoryColor } from '../../art/colors';
+import { DRAWINGS, NO_DRAWING, resolveArt } from '../../art/drawings';
 import { CatalogError } from '../../data/catalog';
 import { formatAmount, formatEuro, parseEuro } from '../../domain/money';
 import type { Category, Product } from '../../domain/models';
+import { useApp } from '../appContext';
+import { Artwork } from '../art/Artwork';
+import { categoryStyle } from '../art/categoryStyle';
 import { Confirm } from '../components/Confirm';
 import { Icon } from '../components/Icon';
 import { Modal } from '../components/Modal';
+import { ScreenHeader } from '../components/ScreenHeader';
 import { useToast } from '../components/toast';
 import { catalog } from '../services';
-import { initials } from '../format';
-
-const CATEGORY_COLORS = ['#b45309', '#b91c1c', '#15803d', '#1d4ed8', '#7c3aed', '#be185d', '#0f766e', '#475569'];
 
 export function CatalogScreen() {
+  const { theme } = useApp();
   const categories = useLiveQuery(() => catalog.listCategories(), []);
   const products = useLiveQuery(() => catalog.listProducts(), []);
   const [view, setView] = useState<'products' | 'categories'>('products');
@@ -37,7 +41,7 @@ export function CatalogScreen() {
 
   return (
     <div className="page">
-      <header className="page__header">
+      <ScreenHeader title="Catalogo">
         <div className="segmented" role="tablist">
           <button type="button" role="tab" aria-selected={view === 'products'} className={view === 'products' ? 'is-active' : ''} onClick={() => setView('products')}>
             Prodotti
@@ -55,14 +59,14 @@ export function CatalogScreen() {
             <Icon name="plus" /> Nuova categoria
           </button>
         )}
-      </header>
+      </ScreenHeader>
 
       {view === 'products' ? (
         <>
           <div className="toolbar">
             <label className="search">
-              <Icon name="search" size={18} />
-              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cerca nel catalogo" aria-label="Cerca nel catalogo" />
+              <Icon name="search" size={20} />
+              <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cerca nel catalogo" aria-label="Cerca nel catalogo" />
             </label>
             <select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Filtra per categoria">
               <option value="ALL">Tutte le categorie</option>
@@ -78,8 +82,8 @@ export function CatalogScreen() {
               const cat = p.categoryId ? categoryById.get(p.categoryId) : undefined;
               return (
                 <li key={p.id} className={`list-row${p.active ? '' : ' is-inactive'}`}>
-                  <span className={`avatar${p.emoji ? ' is-emoji' : ''}`} style={{ ['--tile' as string]: cat?.color ?? '#64748b' }}>
-                    {p.emoji || initials(p.name)}
+                  <span className="thumb" style={categoryStyle(theme, cat?.color)}>
+                    <Artwork art={resolveArt(p)} />
                   </span>
                   <div className="list-row__main">
                     <strong>{p.name}</strong>
@@ -112,7 +116,7 @@ export function CatalogScreen() {
         <ul className="list list--cards">
           {(categories ?? []).map((c) => (
             <li key={c.id} className="list-row">
-              <span className="swatch" style={{ background: c.color }} />
+              <span className="swatch" style={{ background: categoryColor(theme, c.color) }} />
               <div className="list-row__main">
                 <strong>{c.name}</strong>
                 <span className="muted">{counts.get(c.id) ?? 0} prodotti</span>
@@ -182,6 +186,8 @@ function ProductEditor({
   const [price, setPrice] = useState(product ? formatAmount(product.priceCents) : '');
   const [categoryId, setCategoryId] = useState<string>(product?.categoryId ?? categories[0]?.id ?? '');
   const [emoji, setEmoji] = useState(product?.emoji ?? '');
+  const [art, setArt] = useState<string | undefined>(product?.art);
+  const { theme } = useApp();
   const [active, setActive] = useState(product?.active ?? true);
   const [error, setError] = useState<string | null>(null);
   const cents = parseEuro(price);
@@ -199,6 +205,7 @@ function ProductEditor({
         priceCents: cents,
         categoryId: categoryId || null,
         emoji,
+        art,
         active,
       });
       onSaved(saved.name);
@@ -240,7 +247,16 @@ function ProductEditor({
           </label>
           <label className="field field--small">
             <span>Emoji</span>
-            <input value={emoji} onChange={(e) => setEmoji(e.target.value)} maxLength={4} placeholder="🎁" />
+            <input
+              value={emoji}
+              onChange={(e) => {
+                setEmoji(e.target.value);
+                // Chi scrive un'emoji la vuole vedere: prende il posto del disegno.
+                if (e.target.value) setArt(NO_DRAWING);
+              }}
+              maxLength={4}
+              placeholder="🎁"
+            />
           </label>
         </div>
         <label className="field">
@@ -254,6 +270,22 @@ function ProductEditor({
             ))}
           </select>
         </label>
+        <fieldset className="art-picker" style={categoryStyle(theme, categories.find((c) => c.id === categoryId)?.color)}>
+          <legend>Disegno</legend>
+          <div className="art-picker__options">
+            <ArtOption label="Automatico, dal nome" caption="Auto" checked={art === undefined} onSelect={() => setArt(undefined)}>
+              <Artwork art={resolveArt({ name, emoji })} />
+            </ArtOption>
+            <ArtOption label="Emoji o iniziali" caption="Emoji" checked={art === NO_DRAWING} onSelect={() => setArt(NO_DRAWING)}>
+              <Artwork art={resolveArt({ name, emoji, art: NO_DRAWING })} />
+            </ArtOption>
+            {DRAWINGS.map((d) => (
+              <ArtOption key={d.id} label={d.label} checked={art === d.id} onSelect={() => setArt(d.id)}>
+                <Artwork art={{ kind: 'drawing', id: d.id }} />
+              </ArtOption>
+            ))}
+          </div>
+        </fieldset>
         <label className="check">
           <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} /> In vendita
         </label>
@@ -265,9 +297,20 @@ function ProductEditor({
   );
 }
 
+function ArtOption({ label, caption, checked, onSelect, children }: { label: string; caption?: string; checked: boolean; onSelect: () => void; children: ReactNode }) {
+  return (
+    <label className={`art-option${checked ? ' is-active' : ''}`} title={label}>
+      <input type="radio" name="disegno" checked={checked} onChange={onSelect} aria-label={label} />
+      {children}
+      {caption && <small>{caption}</small>}
+    </label>
+  );
+}
+
 function CategoryEditor({ category, onClose }: { category: Category | null; onClose: () => void }) {
   const [name, setName] = useState(category?.name ?? '');
   const [color, setColor] = useState(category?.color ?? CATEGORY_COLORS[0]);
+  const { theme } = useApp();
   const [error, setError] = useState<string | null>(null);
 
   async function save() {
@@ -307,7 +350,7 @@ function CategoryEditor({ category, onClose }: { category: Category | null; onCl
                 key={c}
                 type="button"
                 className={`swatch swatch--button${c === color ? ' is-active' : ''}`}
-                style={{ background: c }}
+                style={{ background: categoryColor(theme, c) }}
                 onClick={() => setColor(c)}
                 aria-label={`Colore ${c}`}
                 aria-pressed={c === color}

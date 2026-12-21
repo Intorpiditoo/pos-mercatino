@@ -1,0 +1,347 @@
+/* Tema «Francobolli»: rosso buca delle lettere, azzurro busta, tessere a tinta piena con dentellatura e timbri. */
+
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-weight: 1 1000;
+  font-display: swap;
+  src: url('/fonts/sofia-sans-semi-condensed-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Sofia Sans Semi Condensed';
+  font-weight: 1 1000;
+  font-display: swap;
+  src: url('/fonts/sofia-sans-semi-condensed-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+[data-theme='francobolli'] {
+  --brand: #b3141b;
+  --brand-ink: #fff;
+  --brand-text: #a51118;
+  --brand-soft: #fbeaea;
+
+  --bg: #c9d6e1;
+  --surface: #fff;
+  --surface-2: #eef3f7;
+  --text: #16202c;
+  --muted: #46535f;
+  --border: #d3dee7;
+  --field-border: #7d90a1;
+
+  --picked: #dfe9f1;
+  --select: #16202c;
+
+  --rail: #b3141b;
+  --rail-ink: #ffe6e4;
+  --rail-on: #fff;
+  --rail-on-ink: #b3141b;
+  --rail-line: #b3141b;
+
+  --on: #0c6249;
+  --ok: #0c6249;
+  --ok-soft: #dff1ea;
+  --danger: #a51118;
+  --danger-soft: #fbeaea;
+  --warning: #6d4300;
+  --warning-soft: #fcecc4;
+
+  --radius: 3px;
+  --radius-sm: 2px;
+  --radius-pill: 2px;
+  --shadow: none;
+
+  --font: 'Sofia Sans Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
+  font-size: 17.5px;
+}
+
+[data-theme='francobolli'] :is(h1, h2) {
+  font-weight: 800;
+}
+
+[data-theme='francobolli'] .nav__mark {
+  width: 64px;
+  height: 64px;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+  outline: 1.5px solid currentColor;
+  outline-offset: -9px;
+}
+
+[data-theme='francobolli'] .chip .dot {
+  border-radius: 0;
+}
+
+[data-theme='francobolli'] .button--danger {
+  background: var(--surface);
+  border: 2px solid var(--danger);
+  color: var(--danger);
+}
+
+[data-theme='francobolli'] .button--danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+}
+
+[data-theme='francobolli'] .screen-head .pill--operator {
+  background: var(--surface);
+}
+
+[data-theme='francobolli'] .settings__preview {
+  background: #b7c7d4;
+}
+
+/* ───────── Tessere: un foglio di francobolli ───────── */
+
+[data-theme='francobolli'] .grid {
+  gap: 9px;
+}
+
+[data-theme='francobolli'] .tile {
+  isolation: isolate;
+  grid-template-rows: auto 1fr auto;
+  gap: 0;
+  min-height: 182px;
+  padding: 17px 17px 16px;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #fff;
+}
+
+/* La carta con la dentellatura… */
+[data-theme='francobolli'] .tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #fff;
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - 8px) calc(100% - 8px) no-repeat,
+    radial-gradient(circle 3.4px, #0000 97%, #000) round -5.5px -5.5px / 11px 11px;
+}
+
+/* …e la vignetta a tinta piena. */
+[data-theme='francobolli'] .tile::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  z-index: -1;
+  background: var(--cat);
+  transition: background 0.15s;
+}
+
+[data-theme='francobolli'] .tile:hover::after {
+  background: color-mix(in srgb, var(--cat) 88%, #000);
+}
+
+[data-theme='francobolli'] .tile__price {
+  order: -1;
+  font-size: 2.05rem;
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+[data-theme='francobolli'] .tile__price small {
+  font-size: 0.55em;
+}
+
+[data-theme='francobolli'] .tile__art {
+  justify-self: end;
+  align-self: center;
+  width: 72px;
+  height: 72px;
+  margin: 4px 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+[data-theme='francobolli'] .tile__name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+[data-theme='francobolli'] .tile .artwork {
+  --art-c: #fff;
+  --art-k: color-mix(in srgb, var(--cat) 48%, #0b1118);
+  --art-w: color-mix(in srgb, var(--cat) 55%, #fff);
+}
+
+[data-theme='francobolli'] .tile .artwork__initials {
+  color: #fff;
+  font-size: 2.2rem;
+}
+
+[data-theme='francobolli'] .tile .artwork__emoji {
+  font-size: 2.7rem;
+}
+
+[data-theme='francobolli'] .tile--custom {
+  --cat: #4f5d6b;
+  color: var(--text);
+}
+
+[data-theme='francobolli'] .tile--custom::after {
+  background: var(--surface-2);
+  outline: 1.5px dashed var(--field-border);
+  outline-offset: -4px;
+}
+
+[data-theme='francobolli'] .tile--custom:hover::after {
+  background: #dfe8ef;
+}
+
+[data-theme='francobolli'] .tile--custom .tile__price {
+  order: 1;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ───────── Timbri ───────── */
+
+.postmark {
+  position: absolute;
+  /* Sotto il prezzo, all'altezza del disegno: un nome lungo resta leggibile. */
+  left: 9px;
+  top: 50px;
+  width: 116px;
+  color: #0b1118;
+  transform: rotate(-9deg);
+  pointer-events: none;
+  animation: thump 0.2s var(--ease);
+}
+
+.postmark__paper {
+  fill: rgb(255 255 255 / 92%);
+}
+
+.postmark text,
+.paid-postmark text {
+  font-weight: 900;
+  font-variant-numeric: normal;
+}
+
+@keyframes thump {
+  from {
+    transform: rotate(-9deg) scale(1.45);
+    opacity: 0;
+  }
+}
+
+.paid-postmark {
+  width: 172px;
+  margin: 0 auto;
+  color: #b3141b;
+  transform: rotate(-8deg);
+  animation: thump-paid 0.3s var(--ease);
+}
+
+@keyframes thump-paid {
+  from {
+    transform: rotate(-8deg) scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* ───────── Miniature ───────── */
+
+[data-theme='francobolli'] .thumb,
+[data-theme='francobolli'] .art-option {
+  background: var(--cat);
+}
+
+[data-theme='francobolli'] :is(.thumb, .art-option) .artwork {
+  --art-c: #fff;
+  --art-k: color-mix(in srgb, var(--cat) 48%, #0b1118);
+  --art-w: color-mix(in srgb, var(--cat) 55%, #fff);
+}
+
+[data-theme='francobolli'] :is(.thumb, .art-option) .artwork__initials,
+[data-theme='francobolli'] .art-option small {
+  color: #fff;
+}
+
+[data-theme='francobolli'] .art-option.is-active {
+  border-color: var(--text);
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+[data-theme='francobolli'] .cart-line__info {
+  position: relative;
+  padding-left: 19px;
+}
+
+[data-theme='francobolli'] .cart-line__info::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 13px;
+  height: 17px;
+  margin-top: -8.5px;
+  background: var(--cat);
+}
+
+[data-theme='francobolli'] .cart__footer {
+  border-top: 2px dashed var(--field-border);
+}
+
+[data-theme='francobolli'] .cart__total strong {
+  font-size: 3.1rem;
+  font-weight: 900;
+}
+
+[data-theme='francobolli'] :is(.button--xl, .method__total, .amount-display, .reader__amount, .result__total, .totals dd, .change-callout strong) {
+  font-weight: 850;
+}
+
+/* ───────── Telefono ───────── */
+
+@media (max-width: 820px) {
+  [data-theme='francobolli'] {
+    font-size: 16.5px;
+  }
+
+  [data-theme='francobolli'] .grid {
+    grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+    gap: 6px;
+  }
+
+  [data-theme='francobolli'] .tile {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    min-height: 142px;
+    padding: 13px 13px 12px;
+  }
+
+  [data-theme='francobolli'] .tile::after {
+    inset: 7px;
+  }
+
+  [data-theme='francobolli'] .tile__price {
+    font-size: 1.5rem;
+  }
+
+  [data-theme='francobolli'] .tile__art {
+    grid-row: auto;
+    width: 48px;
+    height: 48px;
+  }
+
+  [data-theme='francobolli'] .tile__name {
+    align-self: end;
+    font-size: 0.93rem;
+  }
+
+  .postmark {
+    left: 6px;
+    top: 36px;
+    width: 92px;
+  }
+}

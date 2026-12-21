@@ -1,0 +1,355 @@
+/* Tema «Maglione di Natale»: lana color mirtillo, filati per le categorie, disegni a punti maglia. */
+
+@font-face {
+  font-family: 'Rubik';
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('/fonts/rubik-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Rubik';
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('/fonts/rubik-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+[data-theme='maglione'] {
+  --brand: #c7254e;
+  --brand-ink: #fff;
+  --brand-text: #b01c42;
+  --brand-soft: #fbe9ee;
+
+  --bg: #f4ebf0;
+  --surface: #fff;
+  --surface-2: #faf4f7;
+  --text: #2c1026;
+  --muted: #6d5266;
+  --border: #ead9e3;
+  --field-border: #a3879a;
+
+  --picked: #f3e4ee;
+  --select: #2c1026;
+
+  --rail: #4a1d3f;
+  --rail-ink: #ead6e3;
+  --rail-on: #fff;
+  --rail-on-ink: #4a1d3f;
+  --rail-line: #4a1d3f;
+
+  --on: #1c6a49;
+  --ok: #1c6a49;
+  --ok-soft: #e0f2e8;
+  --danger: #a32116;
+  --danger-soft: #fbe8e4;
+  --warning: #744600;
+  --warning-soft: #fdeecb;
+
+  --radius: 10px;
+  --radius-sm: 7px;
+  --radius-pill: 7px;
+  --shadow: 0 0 0 1px #ead9e3;
+
+  --font: 'Rubik', system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* In Rubik le cifre a larghezza fissa staccano anche parentesi e punti dal testo: valgono solo per gli importi. */
+[data-theme='maglione'] {
+  font-variant-numeric: normal;
+}
+
+[data-theme='maglione'] :is(.cart-line__total, .list-row__amount, .cart__total strong, .cash__summary strong, .amount-display, .stepper span) {
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme='maglione'] .nav__mark {
+  width: 74px;
+  height: auto;
+  overflow: hidden;
+  background: #6a3259;
+  --art-c: #f0b43a;
+  --art-k: #fff;
+  --art-w: #fff;
+}
+
+[data-theme='maglione'] .nav__mark svg {
+  width: 100%;
+}
+
+/* Il fondo a maglia della stella: più discreto sul mirtillo. */
+[data-theme='maglione'] .nav__mark rect {
+  opacity: 0.18;
+}
+
+[data-theme='maglione'] .chip .dot {
+  border-radius: 3px;
+}
+
+.artwork--maglione {
+  --art-k: #2c1026;
+}
+
+/* Il pulsante che elimina non deve somigliare a quello che incassa. */
+[data-theme='maglione'] .button--danger {
+  background: var(--surface);
+  border: 2px solid var(--danger);
+  color: var(--danger);
+}
+
+[data-theme='maglione'] .button--danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+}
+
+/* ───────── Tessere ───────── */
+
+[data-theme='maglione'] .tile {
+  grid-template-rows: auto 1fr auto;
+  gap: 0;
+  min-height: 176px;
+  padding: 0 0 12px;
+  border: none;
+  overflow: hidden;
+}
+
+[data-theme='maglione'] .tile:hover {
+  box-shadow: 0 0 0 1px var(--field-border);
+}
+
+[data-theme='maglione'] .tile__art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 216 / 109;
+  padding: 0;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--cat) 25%, #fff);
+}
+
+[data-theme='maglione'] .tile__name {
+  margin: 9px 12px 6px;
+  font-weight: 500;
+}
+
+[data-theme='maglione'] .tile__price {
+  margin: 0 12px;
+  font-size: 1.25rem;
+}
+
+[data-theme='maglione'] .tile.is-in-cart {
+  box-shadow: 0 0 0 2px var(--text);
+}
+
+[data-theme='maglione'] .tile.is-in-cart .tile__art {
+  background: color-mix(in srgb, var(--cat) 40%, #fff);
+}
+
+[data-theme='maglione'] .tile--custom {
+  --cat: #a3879a;
+  outline: 1.5px dashed var(--field-border);
+  outline-offset: -1.5px;
+  background: var(--surface-2);
+  box-shadow: none;
+}
+
+[data-theme='maglione'] .tile--custom .tile__price {
+  font-size: 0.9rem;
+}
+
+[data-theme='maglione'] .tile--custom:focus-visible {
+  outline: 3px solid var(--select);
+  outline-offset: 2px;
+}
+
+.artwork--maglione .artwork__emoji {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2.6rem;
+}
+
+.artwork--maglione .artwork__emoji.is-aside {
+  right: 45%;
+}
+
+/* ───────── Miniature ───────── */
+
+[data-theme='maglione'] .thumb {
+  width: 84px;
+  height: auto;
+  aspect-ratio: 216 / 109;
+  padding: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--cat) 25%, #fff);
+}
+
+[data-theme='maglione'] .thumb .artwork__emoji {
+  font-size: 1.5rem;
+}
+
+[data-theme='maglione'] .art-picker__options {
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+}
+
+[data-theme='maglione'] .art-option {
+  min-height: 56px;
+  padding: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--cat) 25%, #fff);
+}
+
+[data-theme='maglione'] .art-option .artwork {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 216 / 109;
+}
+
+[data-theme='maglione'] .art-option .artwork__emoji {
+  font-size: 1.4rem;
+}
+
+[data-theme='maglione'] .art-option small {
+  width: 100%;
+  padding: 1px 0 3px;
+  background: var(--surface);
+  text-align: center;
+}
+
+/* ───────── La sciarpa ───────── */
+
+/* Il cartellino del filato: lega ogni riga del carrello alla sua striscia. */
+[data-theme='maglione'] .cart-line__info {
+  position: relative;
+  padding-left: 19px;
+}
+
+[data-theme='maglione'] .cart-line__info::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 12px;
+  height: 32px;
+  margin-top: -16px;
+  border-radius: 3px;
+  background: var(--cat);
+}
+
+/* Il fondo scuro tra un punto e l'altro dà corpo alla lana. */
+.scarf__ground {
+  fill: #2c1026;
+}
+
+.scarf {
+  flex: none;
+  display: block;
+  width: calc(100% - 40px);
+  margin: auto 20px 14px;
+  padding-top: 14px;
+  overflow: visible;
+}
+
+/* La striscia appena aggiunta si lavora da sinistra a destra. */
+.scarf > g:last-child .scarf__stripe {
+  animation: knit 0.42s steps(24, end);
+}
+
+@keyframes knit {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.result .scarf {
+  width: 100%;
+  max-height: 150px;
+  margin: 0;
+  padding: 0;
+}
+
+.day-scarf {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.scarf-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin: 0 0 -8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.scarf-legend__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+
+.scarf-legend__key::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--key);
+}
+
+.scarf-legend__key--void::before {
+  background: repeating-conic-gradient(var(--muted) 0 25%, transparent 0 50%) 0 0 / 7px 7px;
+}
+
+/* ───────── Telefono ───────── */
+
+@media (max-width: 820px) {
+  [data-theme='maglione'] .grid {
+    grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  }
+
+  [data-theme='maglione'] .tile {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    min-height: 138px;
+    padding: 0 0 9px;
+  }
+
+  [data-theme='maglione'] .tile__art {
+    grid-row: auto;
+  }
+
+  [data-theme='maglione'] .tile__name {
+    align-self: start;
+    margin: 7px 8px 4px;
+    font-size: 0.875rem;
+  }
+
+  [data-theme='maglione'] .tile__price {
+    margin: 0 8px;
+    font-size: 1.05rem;
+  }
+
+  [data-theme='maglione'] .thumb {
+    width: 68px;
+  }
+
+  .artwork--maglione .artwork__emoji {
+    font-size: 1.8rem;
+  }
+
+  .scarf {
+    width: calc(100% - 28px);
+    margin-inline: 14px;
+  }
+
+  .result .scarf {
+    max-height: 110px;
+  }
+}

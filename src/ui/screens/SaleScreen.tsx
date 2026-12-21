@@ -10,13 +10,20 @@ import {
   setQuantity,
   type Cart,
 } from '../../domain/cart';
-import { formatEuro } from '../../domain/money';
+import { categoryColor, NEUTRAL_COLOR } from '../../art/colors';
+import { resolveArt } from '../../art/drawings';
+import { formatAmount, formatEuro } from '../../domain/money';
 import type { Category, Product } from '../../domain/models';
+import { useApp } from '../appContext';
+import { Artwork } from '../art/Artwork';
+import { categoryStyle } from '../art/categoryStyle';
+import { CartScarf, type ScarfUnit } from '../art/Knit';
+import { QuantityPostmark } from '../art/Postmark';
 import { Confirm } from '../components/Confirm';
 import { Icon } from '../components/Icon';
 import { Keypad } from '../components/Keypad';
 import { Modal } from '../components/Modal';
-import { initials } from '../format';
+import { ScreenHeader } from '../components/ScreenHeader';
 import type { AppSettings } from '../hooks';
 import { catalog } from '../services';
 import { CheckoutDialog } from './CheckoutDialog';
@@ -28,9 +35,8 @@ interface Props {
   clearCart: () => void;
 }
 
-/** Iniziali per le tessere senza emoji: "Presepe in legno" → "PL". */
-
 export function SaleScreen({ appSettings, cart, updateCart, clearCart }: Props) {
+  const { theme } = useApp();
   const categories = useLiveQuery(() => catalog.listCategories(), []);
   const products = useLiveQuery(() => catalog.listSellable(), []);
   const [category, setCategory] = useState<string>('ALL');
@@ -52,15 +58,34 @@ export function SaleScreen({ appSettings, cart, updateCart, clearCart }: Props) 
   const total = cartTotal(cart);
   const count = cartCount(cart);
 
+  const productById = useMemo(() => new Map((products ?? []).map((p) => [p.id, p])), [products]);
+
+  /** Categoria di una riga del carrello: gli importi liberi non ne hanno. */
+  const categoryOf = useMemo(() => {
+    return (productId: string | null) => categoryById.get(productById.get(productId ?? '')?.categoryId ?? '');
+  }, [productById, categoryById]);
+
+  // Una voce per ogni articolo, nell'ordine del carrello: sono le strisce della sciarpa.
+  const scarf = useMemo<ScarfUnit[]>(() => {
+    if (theme !== 'maglione') return [];
+    return cart.lines.flatMap((line) => {
+      const c = categoryOf(line.productId);
+      // Il colore dice la categoria, il motivo cambia da un prodotto all'altro.
+      const pattern = (c?.sortOrder ?? 3) + (productById.get(line.productId ?? '')?.sortOrder ?? 0);
+      const unit = { color: categoryColor(theme, c?.color ?? NEUTRAL_COLOR), pattern };
+      return Array.from({ length: line.quantity }, () => unit);
+    });
+  }, [cart.lines, categoryOf, productById, theme]);
+
   return (
     <div className="sale">
       <section className="sale__products" aria-label="Prodotti">
-        <div className="toolbar">
+        <ScreenHeader title={appSettings.store.name}>
           <label className="search">
-            <Icon name="search" size={18} />
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cerca prodotto" aria-label="Cerca prodotto" />
+            <Icon name="search" size={20} />
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cerca prodotto" aria-label="Cerca prodotto" />
           </label>
-        </div>
+        </ScreenHeader>
         <div className="chip-row chip-row--scroll" role="tablist" aria-label="Categorie">
           <button type="button" role="tab" aria-selected={category === 'ALL'} className={`chip${category === 'ALL' ? ' is-active' : ''}`} onClick={() => setCategory('ALL')}>
             Tutti
@@ -72,7 +97,7 @@ export function SaleScreen({ appSettings, cart, updateCart, clearCart }: Props) 
               role="tab"
               aria-selected={category === c.id}
               className={`chip${category === c.id ? ' is-active' : ''}`}
-              style={{ ['--chip' as string]: c.color }}
+              style={categoryStyle(theme, c.color)}
               onClick={() => setCategory(c.id)}
             >
               <span className="dot" /> {c.name}
@@ -90,8 +115,8 @@ export function SaleScreen({ appSettings, cart, updateCart, clearCart }: Props) 
             />
           ))}
           <button type="button" className="tile tile--custom" onClick={() => setCustomOpen(true)}>
-            <span className="tile__avatar">
-              <Icon name="plus" />
+            <span className="tile__art">
+              {theme === 'maglione' ? <Artwork art={{ kind: 'initials', text: '+' }} /> : <Icon name="plus" size={28} />}
             </span>
             <span className="tile__name">Importo libero</span>
             <span className="tile__price">offerte e altro</span>
@@ -123,26 +148,29 @@ export function SaleScreen({ appSettings, cart, updateCart, clearCart }: Props) 
             <p>Tocca un prodotto per aggiungerlo.</p>
           </div>
         ) : (
-          <ul className="cart__lines">
-            {cart.lines.map((line) => (
-              <li key={line.key} className="cart-line">
-                <div className="cart-line__info">
-                  <span className="cart-line__name">{line.name}</span>
-                  <span className="muted">{formatEuro(line.unitCents)}</span>
-                </div>
-                <div className="stepper">
-                  <button type="button" onClick={() => updateCart((c) => setQuantity(c, line.key, line.quantity - 1))} aria-label={`Togli un ${line.name}`}>
-                    <Icon name={line.quantity === 1 ? 'trash' : 'minus'} size={18} />
-                  </button>
-                  <span aria-label="Quantità">{line.quantity}</span>
-                  <button type="button" onClick={() => updateCart((c) => setQuantity(c, line.key, line.quantity + 1))} aria-label={`Aggiungi un ${line.name}`}>
-                    <Icon name="plus" size={18} />
-                  </button>
-                </div>
-                <span className="cart-line__total">{formatEuro(lineTotal(line))}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="cart__body">
+            <ul className="cart__lines">
+              {cart.lines.map((line) => (
+                <li key={line.key} className="cart-line" style={categoryStyle(theme, categoryOf(line.productId)?.color)}>
+                  <div className="cart-line__info">
+                    <span className="cart-line__name">{line.name}</span>
+                    <span className="muted">{formatEuro(line.unitCents)}</span>
+                  </div>
+                  <div className="stepper">
+                    <button type="button" onClick={() => updateCart((c) => setQuantity(c, line.key, line.quantity - 1))} aria-label={`Togli un ${line.name}`}>
+                      <Icon name={line.quantity === 1 ? 'trash' : 'minus'} size={18} />
+                    </button>
+                    <span aria-label="Quantità">{line.quantity}</span>
+                    <button type="button" onClick={() => updateCart((c) => setQuantity(c, line.key, line.quantity + 1))} aria-label={`Aggiungi un ${line.name}`}>
+                      <Icon name="plus" size={18} />
+                    </button>
+                  </div>
+                  <span className="cart-line__total">{formatEuro(lineTotal(line))}</span>
+                </li>
+              ))}
+            </ul>
+            <CartScarf units={scarf} />
+          </div>
         )}
 
         <footer className="cart__footer">
@@ -172,6 +200,7 @@ export function SaleScreen({ appSettings, cart, updateCart, clearCart }: Props) 
         <CheckoutDialog
           cart={cart}
           appSettings={appSettings}
+          scarf={scarf}
           onPaid={() => {
             clearCart();
             setCartOpen(false);
@@ -207,18 +236,25 @@ export function SaleScreen({ appSettings, cart, updateCart, clearCart }: Props) 
 }
 
 function ProductTile({ product, category, quantity, onAdd }: { product: Product; category?: Category; quantity: number; onAdd: () => void }) {
+  const { theme } = useApp();
+  const art = useMemo(() => resolveArt(product), [product]);
   return (
     <button
       type="button"
-      className="tile"
-      style={{ ['--tile' as string]: category?.color ?? '#64748b' }}
+      className={`tile${quantity > 0 ? ' is-in-cart' : ''}`}
+      style={categoryStyle(theme, category?.color)}
       onClick={onAdd}
       aria-label={`${product.name}, ${formatEuro(product.priceCents)}${quantity ? `, ${quantity} nel carrello` : ''}`}
     >
-      <span className={`tile__avatar${product.emoji ? ' is-emoji' : ''}`}>{product.emoji || initials(product.name)}</span>
+      <span className="tile__art">
+        <Artwork art={art} quantity={quantity} />
+      </span>
       <span className="tile__name">{product.name}</span>
-      <span className="tile__price">{formatEuro(product.priceCents)}</span>
-      {quantity > 0 && <span className="tile__badge">{quantity}</span>}
+      <span className="tile__price">
+        {formatAmount(product.priceCents)} <small>€</small>
+      </span>
+      {quantity > 0 && theme === 'classico' && <span className="tile__badge">{quantity}</span>}
+      {quantity > 0 && theme === 'francobolli' && <QuantityPostmark key={quantity} quantity={quantity} />}
     </button>
   );
 }
